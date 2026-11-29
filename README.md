@@ -58,7 +58,7 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **Memory** | `sysbench memory`, single thread |
 | **Disk** | `fio` sequential read/write (1M), 4k random read/write IOPS, and 4k writes each followed by `fsync` (Linux only) |
 | **Network** | Download a 1 GB [release asset](https://github.com/lockyer-labs/runnersbench/releases/tag/download-test) from GitHub over 4 connections, for 10 s or the whole file, so sustained limits show rather than bursts |
-| **Cache** | Save and restore 1 GB of incompressible data with the stock `actions/cache`, so providers that speed it up show it |
+| **Cache** | Save and restore 1 GiB of incompressible data using `actions/cache` on GitHub Actions or `buildkite-agent cache` on Buildkite |
 | **Docker build** | A [small React app](bench/docker) built with no cache, then rebuilt after a source edit in a second job on a fresh runner (Linux only). Layers are kept by each provider's own Docker caching where it has one (Blacksmith and FlameWill builders, Depot and Namespace remote builders, Groundbox's default builder, Avrea's cache), otherwise by the Actions cache (`type=gha`), which most providers serve from their own storage |
 | **Redis build** | `make -j$(nproc)`, and its cost at list price with each provider's billing rounding |
 

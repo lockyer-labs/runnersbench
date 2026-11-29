@@ -400,6 +400,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True)
     parser.add_argument("--workdir", default=os.environ.get("RUNNER_TEMP", "/tmp"))
+    parser.add_argument("--cache-result", help="JSON result from bench/cache.py")
     args = parser.parse_args()
     os.makedirs(args.workdir, exist_ok=True)
     started_at = datetime.now(timezone.utc).isoformat()
@@ -428,10 +429,13 @@ def main():
         benchmarks["fsync"] = run("fio fsync", bench_fsync, args.workdir)
     benchmarks["download"] = run("download from GitHub", bench_download)
     benchmarks["compile_redis"] = run("compile redis", bench_compile_redis, args.workdir)
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        # Timed by bench/cache.py around the workflow's actions/cache steps.
+    github_actions = os.environ.get("GITHUB_ACTIONS") == "true"
+    cache = args.cache_result
+    if cache is None and github_actions:
         cache = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "cache.json")
+    if cache is not None:
         benchmarks["cache"] = json.load(open(cache)) if os.path.exists(cache) else {"error": "cache steps didn't finish"}
+    if github_actions:
         if MACOS:
             benchmarks["docker"] = {"skipped": "no Docker on macOS runners"}
         # On Linux, the workflow's docker jobs time the Docker builds and analyze adds them (bench/docker.py merge).
