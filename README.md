@@ -59,7 +59,7 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **Queue** | Job created to runner picking it up |
 | **Package install** | `apt-get update` + `sysbench fio build-essential`; `brew install sysbench fio` on macOS |
 | **CPU** | `sysbench cpu`, 1 thread and all threads, after a 5 s warm-up (skipped on macOS, where Homebrew's sysbench is broken) |
-| **Memory** | `sysbench memory`, single thread |
+| **Memory** | `sysbench memory` write bandwidth, all threads, each writing its own 256 MiB buffer so the data does not fit in the CPU caches |
 | **Disk** | `fio` sequential read/write (1M), 4k random read/write IOPS, and 4k writes each followed by `fsync` (Linux only) |
 | **Network** | Download a 1 GB [release asset](https://github.com/lockyer-labs/runnersbench/releases/tag/download-test) from GitHub over 4 connections, for 10 s or the whole file, so sustained limits show rather than bursts |
 | **Cache** | Save and restore 1 GiB of incompressible data using `actions/cache` on GitHub Actions or `buildkite-agent cache` on Buildkite |

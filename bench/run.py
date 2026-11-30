@@ -37,6 +37,8 @@ NET_SECONDS = 10
 NET_BYTES = 1_000_000_000
 NET_STREAMS = 4
 FSYNC_SECONDS = 10
+# sysbench writes the same buffer repeatedly, so each thread's buffer must be larger than the CPU caches.
+MEMORY_BUFFER = "256M"
 REDIS_URL = f"https://github.com/redis/redis/archive/refs/tags/{REDIS_VERSION}.tar.gz"
 APT_PACKAGES = ["sysbench", "fio", "build-essential"]
 # macOS runners already have the Xcode command line tools, so only the benchmarks come from Homebrew.
@@ -239,10 +241,11 @@ def bench_sysbench_cpu(threads, duration=DURATION):
     return {"threads": threads, "events_per_second": eps}
 
 
-def bench_sysbench_memory():
-    out = sh(["sysbench", "memory", "--threads=1", "--memory-block-size=1M", "--memory-total-size=1T",
-              f"--time={DURATION}", "run"])
-    return {"mib_per_second": float(re.search(r"\(([\d.]+) MiB/sec\)", out).group(1))}
+def bench_sysbench_memory(threads):
+    out = sh(["sysbench", "memory", f"--threads={threads}", "--memory-scope=local",
+              f"--memory-block-size={MEMORY_BUFFER}", "--memory-total-size=1T", f"--time={DURATION}", "run"])
+    return {"threads": threads, "buffer": MEMORY_BUFFER,
+            "mib_per_second": float(re.search(r"\(([\d.]+) MiB/sec\)", out).group(1))}
 
 
 # seq_write goes first so the test file is laid out before the read tests.
@@ -420,7 +423,7 @@ def main():
         counters = cpu_counters()
         benchmarks["cpu_multi"] = run(f"sysbench cpu ({cpus} threads)", bench_sysbench_cpu, cpus)
         benchmarks["cpu_multi"]["cpu_accounting"] = cpu_accounting(counters, cpu_counters())
-    benchmarks["memory"] = run("sysbench memory", bench_sysbench_memory)
+    benchmarks["memory"] = run(f"sysbench memory ({cpus} threads)", bench_sysbench_memory, cpus)
     benchmarks["disk"] = run("fio", bench_fio, args.workdir)
     if MACOS:
         # A plain fsync on macOS doesn't reach the disk (that needs F_FULLFSYNC), so it isn't comparable.
