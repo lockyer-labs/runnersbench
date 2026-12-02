@@ -230,7 +230,8 @@ def system_info(workdir):
         "network": ip_info(),
         "runner": {
             "name": os.environ.get("RUNNER_NAME") or os.environ.get("BUILDKITE_AGENT_NAME"),
-            "environment": os.environ.get("RUNNER_ENVIRONMENT") or ("buildkite" if os.environ.get("BUILDKITE") else None),
+            "environment": os.environ.get("RUNNER_ENVIRONMENT")
+            or ("buildkite" if os.environ.get("BUILDKITE") else "circleci" if os.environ.get("CIRCLECI") else None),
         },
         "tools": {
             "docker": try_sh("docker --version"),

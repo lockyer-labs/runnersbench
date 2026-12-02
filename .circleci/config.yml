@@ -1,0 +1,91 @@
+# Started by the bench-circleci job in .github/workflows/benchmark.yml (bench/circleci.py), which
+# sets run_bench and passes the resource class as pipeline parameters. Pushes and pull requests
+# leave run_bench false, so no workflow runs and no credits are spent. The runner spec doesn't
+# travel here (a pipeline parameter holds 512 characters); circleci.py adds it to the result.
+version: 2.1
+
+parameters:
+  run_bench:
+    type: boolean
+    default: false
+  resource_class:
+    type: string
+    default: large
+  bench_only:
+    type: string
+    default: ""
+  # False when bench_only leaves out the cache benchmark.
+  bench_cache:
+    type: boolean
+    default: true
+  # run.py records these in result.json, as it does for the Actions and Buildkite runs.
+  github_repository:
+    type: string
+    default: ""
+  github_run_id:
+    type: string
+    default: ""
+  github_run_attempt:
+    type: string
+    default: ""
+  github_sha:
+    type: string
+    default: ""
+
+jobs:
+  bench:
+    # A VM, not a container, so the disk, CPU and virtualization numbers compare with the other runners.
+    machine:
+      image: ubuntu-2404:current
+    resource_class: << pipeline.parameters.resource_class >>
+    environment:
+      BENCH_ONLY: "<< pipeline.parameters.bench_only >>"
+      GITHUB_REPOSITORY: "<< pipeline.parameters.github_repository >>"
+      GITHUB_RUN_ID: "<< pipeline.parameters.github_run_id >>"
+      GITHUB_RUN_ATTEMPT: "<< pipeline.parameters.github_run_attempt >>"
+      GITHUB_SHA: "<< pipeline.parameters.github_sha >>"
+    steps:
+      - checkout
+      - run:
+          name: Prepare the work directory
+          command: |
+            echo 'export RUNNER_TEMP="$HOME/runner-temp"' >> "$BASH_ENV"
+            mkdir -p "$HOME/runner-temp"
+      # Like the Actions benchmark: time a fresh save, remove the source, then time the restore.
+      - when:
+          condition: << pipeline.parameters.bench_cache >>
+          steps:
+            - run:
+                name: Generate cache data
+                command: python3 bench/cache.py generate "$RUNNER_TEMP/cache-bench"
+            - save_cache:
+                key: bench-{{ .Environment.CIRCLE_WORKFLOW_ID }}
+                paths:
+                  - ~/runner-temp/cache-bench
+            - run:
+                name: Clear cache data
+                command: python3 bench/cache.py saved "$RUNNER_TEMP/cache-bench"
+            - restore_cache:
+                keys:
+                  - bench-{{ .Environment.CIRCLE_WORKFLOW_ID }}
+            - run:
+                name: Check restored data
+                command: |
+                  hit=false
+                  if [ -d "$RUNNER_TEMP/cache-bench" ]; then
+                    hit=true
+                  fi
+                  python3 bench/cache.py restored "$RUNNER_TEMP/cache-bench" "$hit" || echo "Could not record cache benchmark result"
+                  rm -rf -- "$RUNNER_TEMP/cache-bench"
+      - run:
+          name: Benchmark
+          command: |
+            python3 bench/run.py --output result.json --workdir "$PWD/.bench-work" --cache-result "$RUNNER_TEMP/cache.json"
+      - store_artifacts:
+          path: result.json
+
+workflows:
+  bench:
+    when: << pipeline.parameters.run_bench >>
+    jobs:
+      - bench

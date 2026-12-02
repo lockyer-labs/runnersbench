@@ -43,6 +43,7 @@ jobs:
     outputs:
       github: ${{ steps.matrix.outputs.github }}
       buildkite: ${{ steps.matrix.outputs.buildkite }}
+      circleci: ${{ steps.matrix.outputs.circleci }}
       docker: ${{ steps.matrix.outputs.docker }}
       any: ${{ steps.matrix.outputs.any }}
       only: ${{ steps.matrix.outputs.only }}
@@ -100,11 +101,12 @@ jobs:
             echo "any=$(jq '.include | length > 0' <<<"$matrix")"
             echo "only=$only"
             echo "cache=$(wants cache && echo true || echo false)"
-            echo "github=$(jq -c '{include: [.include[] | select(has("buildkite") | not)]}' <<<"$matrix")"
+            echo "github=$(jq -c '{include: [.include[] | select((has("buildkite") or has("circleci")) | not)]}' <<<"$matrix")"
             echo "buildkite=$(jq -c '{include: [.include[] | select(has("buildkite"))]}' <<<"$matrix")"
+            echo "circleci=$(jq -c '{include: [.include[] | select(has("circleci"))]}' <<<"$matrix")"
             # GitHub's macOS runners have no Docker.
             if wants docker; then
-              echo "docker=$(jq -c '{include: [.include[] | select((has("buildkite") or .os == "macos" or .docker == false) | not)]}' <<<"$matrix")"
+              echo "docker=$(jq -c '{include: [.include[] | select((has("buildkite") or has("circleci") or .os == "macos" or .docker == false) | not)]}' <<<"$matrix")"
             else
               echo 'docker={"include":[]}'
             fi
@@ -191,6 +193,29 @@ jobs:
           BUILDKITE_API_TOKEN: ${{ secrets.BUILDKITE_API_TOKEN }}
           BENCH_ONLY: ${{ needs.setup.outputs.only }}
         run: python3 bench/buildkite.py --output "$RUNNER_TEMP/result.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: result-${{ matrix.slug }}-${{ matrix.rep }}
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: error
+
+  bench-circleci:
+    needs: setup
+    if: ${{ fromJSON(needs.setup.outputs.circleci).include[0] }}
+    name: ${{ matrix.label }} (${{ matrix.rep }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.circleci) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Benchmark on CircleCI
+        env:
+          RUNNER_SPEC: ${{ toJSON(matrix) }}
+          CIRCLECI_API_TOKEN: ${{ secrets.CIRCLECI_API_TOKEN }}
+          BENCH_ONLY: ${{ needs.setup.outputs.only }}
+        run: python3 bench/circleci.py --output "$RUNNER_TEMP/result.json"
       - uses: actions/upload-artifact@v7
         with:
           name: result-${{ matrix.slug }}-${{ matrix.rep }}
@@ -312,7 +337,7 @@ jobs:
           path: ${{ runner.temp }}/docker.json
 
   analyze:
-    needs: [setup, bench, bench-buildkite, docker-cached]
+    needs: [setup, bench, bench-buildkite, bench-circleci, docker-cached]
     if: ${{ !cancelled() && needs.setup.outputs.any == 'true' }}
     runs-on: ubuntu-24.04
     permissions:

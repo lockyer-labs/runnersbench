@@ -154,6 +154,29 @@ object are run by the `bench-buildkite` job through the Buildkite API
 
 </details>
 
+<details>
+<summary><strong>CircleCI setup</strong></summary>
+
+CircleCI doesn't run GitHub Actions jobs either, so entries with a `circleci`
+object are run by the `bench-circleci` job through the CircleCI API
+([`bench/circleci.py`](bench/circleci.py)), with queue time from CircleCI. The
+job runs on a `machine` (VM) executor, so its disk and CPU numbers compare with
+the other runners.
+
+1. Connect this repo as a CircleCI project. Pushes and pull requests start no
+   workflow, because [`.circleci/config.yml`](.circleci/config.yml) only runs
+   when the API sets its `run_bench` parameter.
+2. Set `circleci.project_slug` in `providers.json` (`gh/<org>/<repo>`, or
+   `circleci/<org id>/<project id>` for a GitHub App project) and
+   `circleci.resource_class` (`large` is 4 vCPU on Ubuntu 24.04).
+3. Save a personal API token as the `CIRCLECI_API_TOKEN` Actions secret.
+4. Set `enabled` to `true`.
+
+The API starts a pipeline on a branch, not a commit, so a run benchmarks the
+branch's latest commit. The Docker builds aren't run on CircleCI yet.
+
+</details>
+
 ## Caveats
 
 - Three runs at one moment show the spread, not changes over time.
