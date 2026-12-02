@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run bench/run.py on a Buildkite hosted queue and fetch its result.
+"""Run bench/run.py and the Docker builds on a Buildkite hosted queue and fetch the results.
 
 Creates a build of .buildkite/pipeline.yml for the current commit, waits for it,
-downloads result.json and adds queue and job times from the Buildkite API.
+downloads result.json and docker.json and adds queue and job times from the Buildkite API.
 Needs BUILDKITE_API_TOKEN with the read_builds, write_builds and read_artifacts
 scopes, and RUNNER_SPEC with a "buildkite" object naming the organization,
 pipeline and queue.
@@ -54,6 +54,12 @@ def download(url):
         return json.load(resp)
 
 
+def artifact(pipeline, build, job, filename):
+    artifacts = api(f"{pipeline}/builds/{build['number']}/jobs/{job['id']}/artifacts")
+    found = next((a for a in artifacts if a["filename"] == filename), None)
+    return download(found["download_url"]) if found else None
+
+
 def seconds_between(start, end):
     if not start or not end:
         return None
@@ -94,11 +100,12 @@ def main():
             print("::endgroup::", flush=True)
         sys.exit(f"Benchmark job did not pass (build state {build['state']}): {build['web_url']}")
 
-    artifacts = api(f"{pipeline}/builds/{build['number']}/jobs/{job['id']}/artifacts")
-    artifact = next((a for a in artifacts if a["filename"] == "result.json"), None)
-    if not artifact:
+    result = artifact(pipeline, build, job, "result.json")
+    if not result:
         sys.exit(f"No result.json artifact on {job['web_url']}")
-    result = download(artifact["download_url"])
+    cached = next((j for j in build["jobs"] if j.get("step_key") == "docker-cached"), None)
+    docker = cached and cached.get("state") == "passed" and artifact(pipeline, build, cached, "docker.json")
+    result.setdefault("benchmarks", {})["docker"] = docker or {"error": "docker jobs didn't finish"}
     result["timing"] = {
         "queue_seconds": seconds_between(job.get("runnable_at"), job.get("started_at")),
         "job_seconds": seconds_between(job.get("started_at"), job.get("finished_at")),
