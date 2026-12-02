@@ -318,7 +318,7 @@ def bench_transfer(command, chunk):
     """Run command(i) for request i on NET_STREAMS connections until NET_SECONDS or NET_BYTES."""
     start = time.monotonic()
     deadline = start + NET_SECONDS
-    streams, errors = [], []
+    streams, errors, caches = [], [], {}
     next_request = [0]
     lock = threading.Lock()
 
@@ -338,8 +338,13 @@ def bench_transfer(command, chunk):
             if proc.returncode not in (0, 28) or not proc.stdout.strip():
                 errors.append(f"curl exited {proc.returncode}: {proc.stderr.strip()[:200]}")
                 break
-            moved += float(proc.stdout)
+            size, _, cache = proc.stdout.strip().partition(" ")
+            moved += float(size)
             requests += 1
+            # curl before 7.84 prints %header{...} literally.
+            if cache and not cache.startswith("%"):
+                with lock:
+                    caches[cache] = caches.get(cache, 0) + 1
             if proc.returncode == 28:
                 break
         streams.append((moved, requests, time.monotonic()))
@@ -354,15 +359,27 @@ def bench_transfer(command, chunk):
         raise CommandError(errors[0] if errors else "nothing transferred")
     seconds = max(s[2] for s in streams) - start
     return {"mb_per_second": moved / seconds / 1e6, "bytes": int(moved), "seconds": seconds,
-            "streams": NET_STREAMS, "requests": sum(s[1] for s in streams), "errors": errors}
+            "streams": NET_STREAMS, "requests": sum(s[1] for s in streams), "errors": errors, "cache_status": caches}
 
 
-TRANSFER = ["curl", "-sS", "--fail", "-L", "-o", "/dev/null", "-w", "%{size_download}"]
+# x-cache is the CDN's answer for the last response after redirects (HIT or MISS at the edge).
+TRANSFER = ["curl", "-sS", "--fail", "-L", "-o", "/dev/null", "-w", "%{size_download} %header{x-cache}"]
 
 
 def bench_download():
-    return bench_transfer(
-        lambda i: [*TRANSFER, "-r", f"{i * DOWNLOAD_CHUNK}-{(i + 1) * DOWNLOAD_CHUNK - 1}", DOWNLOAD_URL], DOWNLOAD_CHUNK)
+    """The release asset is served through GitHub's CDN, and a runner far from a busy edge often gets the
+    ranges from a cold cache, which then measures the CDN's fetch from its shield and origin rather than the
+    runner's network. An unmeasured pass over the same ranges warms the edge first; its result is kept
+    alongside so the cold speed stays visible."""
+    def command(i):
+        return [*TRANSFER, "-r", f"{i * DOWNLOAD_CHUNK}-{(i + 1) * DOWNLOAD_CHUNK - 1}", DOWNLOAD_URL]
+
+    warmup = bench_transfer(command, DOWNLOAD_CHUNK)
+    # A warm edge is faster than the warm-up, so cycle over the ranges it fetched instead of reaching cold ones.
+    warmed = max(warmup["requests"], 1)
+    result = bench_transfer(lambda i: command(i % warmed), DOWNLOAD_CHUNK)
+    result["warmup"] = {k: warmup[k] for k in ("mb_per_second", "bytes", "requests", "cache_status")}
+    return result
 
 
 def bench_fsync(workdir):
