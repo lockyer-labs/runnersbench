@@ -181,6 +181,7 @@ METRICS = [
     ("cache_restore", "Cache restore 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "restore_seconds"), False),
     ("docker_cold", "Docker build, no cache (s)", lambda r: get(r, "benchmarks", "docker", "cold_seconds"), False),
     ("docker_cached", "Docker build, cached (s)", lambda r: get(r, "benchmarks", "docker", "cached_seconds"), False),
+    ("compile_single", "C compile, 1 thread (s)", lambda r: get(r, "benchmarks", "compile_single", "seconds"), False),
     ("redis_build", "Redis build (s)", lambda r: get(r, "benchmarks", "compile_redis", "seconds"), False),
     ("redis_cost", "$ per Redis build", cost_per_build, False),
 ]
