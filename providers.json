@@ -3,6 +3,7 @@
   "compliance": {
     "archil": {"soc2": "Type II", "source": "https://archil.com/"},
     "avrea": {"soc2": "Type II", "iso27001": true, "source": "https://avrea.com/trust-security"},
+    "beam": {"soc2": "Type II", "source": "https://docs.beam.cloud/v2/security/security"},
     "bitrise": {"soc2": "Type II", "source": "https://bitrise.io/security"},
     "blacksmith": {"soc2": "Type II", "source": "https://www.blacksmith.sh/security"},
     "boat": {"soc2": "In progress", "source": "https://docs.boat.dev/compliance"},
@@ -375,6 +376,17 @@
       "enabled": true,
       "notes": "Apple M5 Pro, 8 vCPU, 24 GB, macOS 26. Tuist's smallest macOS size.",
       "pricing_source": "https://tuist.dev/pricing"
+    },
+    {
+      "provider": "beam",
+      "name": "Beam",
+      "label": "beam-4vcpu-ubuntu-2404",
+      "arch": "x64",
+      "price_per_minute": 0.006,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "notes": "beam.cloud. Ubuntu 24.04, 4 vCPU, 16 GiB, 50 GiB disk, a fresh VM per job with Docker and Compose, deleted when the job ends. Billed per second. Its enhanced cache, on by default, keeps Go, npm, pip and Composer downloads between jobs in the same repository.",
+      "pricing_source": "https://docs.beam.cloud/v2/vm/github-runners#runner-sizes-and-pricing"
     },
     {
       "provider": "blaze",
