@@ -119,7 +119,7 @@ jobs:
     if: ${{ fromJSON(needs.setup.outputs.github).include[0] }}
     # analyze.py matches this name against the GitHub API to get queue times.
     name: ${{ matrix.label }} (${{ matrix.rep }})
-    runs-on: ${{ matrix.label }}
+    runs-on: ${{ fromJSON(toJSON(matrix.runs_on || matrix.label)) }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -230,7 +230,7 @@ jobs:
     needs: setup
     if: ${{ fromJSON(needs.setup.outputs.docker).include[0] }}
     name: docker cold ${{ matrix.label }} (${{ matrix.rep }})
-    runs-on: ${{ matrix.label }}
+    runs-on: ${{ fromJSON(toJSON(matrix.runs_on || matrix.label)) }}
     timeout-minutes: 15
     # Depot authenticates with an OIDC token from GitHub.
     permissions:
@@ -284,7 +284,7 @@ jobs:
     needs: [setup, docker-cold]
     if: ${{ !cancelled() && fromJSON(needs.setup.outputs.docker).include[0] }}
     name: docker cached ${{ matrix.label }} (${{ matrix.rep }})
-    runs-on: ${{ matrix.label }}
+    runs-on: ${{ fromJSON(toJSON(matrix.runs_on || matrix.label)) }}
     timeout-minutes: 15
     # Depot authenticates with an OIDC token from GitHub.
     permissions:

@@ -127,7 +127,9 @@ install its GitHub App on this repo's account, then add an entry to
 }
 ```
 
-- `label` is the `runs-on` value; `arch` is `x64` or `arm64`. Add
+- `label` is the `runs-on` value and the stable result identifier. For a
+  runner requiring multiple labels, set `runs_on` to the label array and
+  keep `label` as a unique string. `arch` is `x64` or `arm64`. Add
   `"os": "macos"` for Apple Silicon.
 - `billing.increment_seconds` is `1` for per-second billing or `60` for
   per-minute rounded up. `minimum_seconds` and `grace_seconds` cover rules

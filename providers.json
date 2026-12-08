@@ -35,6 +35,19 @@
       "pricing_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing"
     },
     {
+      "provider": "ci-router",
+      "name": "CI Router FAST",
+      "label": "ci-router-fast-x64-4cpu",
+      "runs_on": ["ci-router", "x64", "fast", "4cpu"],
+      "arch": "x64",
+      "price_per_minute": 0.0006,
+      "billing": {"increment_seconds": 1, "minimum_seconds": 60},
+      "docker": false,
+      "enabled": true,
+      "notes": "FAST selects among eligible 4-vCPU routes. The listed rate is for Munito 4 vCPU. Starter is $25/month ($20 compute credit); Pro is $120/month ($100 compute credit).",
+      "pricing_source": "https://ci-router.com/providers/munito"
+    },
+    {
       "provider": "luxor",
       "name": "Luxor",
       "label": "luxor-ubuntu-medium-4c-8g",
