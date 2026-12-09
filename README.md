@@ -41,7 +41,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-9498a0?style=flat-square) | Groundbox | ✓ | ✓ | ✓ | [SOC 2 in progress](https://trust.groundbox.dev/) |
 | ![](https://img.shields.io/badge/-%20-f08c00?style=flat-square) | Heaven | ✓ |  |  | [SOC 2 in progress](https://heaven.dev/) |
 | ![](https://img.shields.io/badge/-%20-a9c934?style=flat-square) | Homemade | ✓ |  |  | – |
-| ![](https://img.shields.io/badge/-%20-2e9fd8?style=flat-square) | Instabox | ✓ |  |  | – |
+| ![](https://img.shields.io/badge/-%20-2e9fd8?style=flat-square) | Instabox | ✓ |  | ✓ | – |
 | ![](https://img.shields.io/badge/-%20-1c32ff?style=flat-square) | Jog Max | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-cc33aa?style=flat-square) | Latchkey | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-2f4b7c?style=flat-square) | Luxor | ✓ |  | ✓ | [SOC 2 in progress](https://luxor.ai/company/security) |
