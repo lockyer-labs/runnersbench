@@ -1,6 +1,6 @@
 # Runner benchmark report
 
-Benchmark version 6. 146 samples from 18 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
+Benchmark version 6. 147 samples from 18 workflow run(s). Benchmark values are medians across samples, with the lowest to highest sample in brackets; the best median in each column is bold.
 
 ## Runners
 
@@ -20,7 +20,7 @@ Benchmark version 6. 146 samples from 18 workflow run(s). Benchmark values are m
 | depot | `depot-macos-26` | Apple M4 (Virtual) | 8 | 20.0 | 424 | apple | Ashburn, US | AS14618 Amazon.com, Inc. | 3 |
 | github | `macos-26` | Apple M1 (Virtual) | 3 | 7.0 | 343 | apple | San Jose, US | AS8075 Microsoft Corporation | 3 |
 | groundbox | `groundbox-macos` | Apple M6 (Virtual) | 12 | 12.0 | 139 | apple | Martinez, US | AS7922 Comcast Cable Communications, LLC | 3 |
-| instabox | `instabox-macos` | Apple M5 Pro (Virtual) | 6 | 8.0 | 193 | apple | Boston, US | AS64249 Charles River Operation | 2 |
+| instabox | `instabox-macos` | Apple M5 Pro (Virtual) | 6 | 8.0 | 193 | apple | Boston, US | AS64249 Charles River Operation | 3 |
 | luxor | `luxor-macos-26-small` | Apple M4 Pro (Virtual) | 4 | 8.0 | 449 | apple | Seattle, US | AS19538 Luxor | 3 |
 | tuist | `tuist-macos` | Apple M5 Pro (Virtual) | 8 | 24.0 | 269 | apple | Berlin, DE | AS218377 Tuist GmbH | 3 |
 | warpbuild | `warp-macos-26-arm64-6x` | Apple M5 Pro (Virtual) | 6 | 22.0 | 424 | apple | San Francisco, US | AS395337 MacStadium, Inc. | 3 |
@@ -74,7 +74,7 @@ Benchmark version 6. 146 samples from 18 workflow run(s). Benchmark values are m
 | depot | `depot-macos-26` | 40.0 (39.8 to 40.0) | $0.0547 ($0.0533 to $0.0547)\* | 21.3 (21.0 to 21.3) | – | 3.8 (3.8 to 3.9) | 14.9 (14.8 to 15.0) | – | 10.0 (8.0 to 10.0) | 4.8 (4.8 to 4.9) | 3.1 (3.1 to 3.2) | 3.9 (3.9 to 3.9) | – | – | – | 57,893 (56,088 to 62,235) | 2,580 (2,565 to 2,612) | 1,312 (1,309 to 1,327) | 44,963 (44,947 to 44,973) | 22,169 (22,131 to 22,233) | – | 494 (461 to 513) |
 | github | `macos-26` | 180 (135 to 202) | $0.2480 ($0.1860 to $0.2480) | 116 (67.6 to 117) | – | 20.6 (17.0 to 21.3) | 46.2 (44.2 to 67.7) | – | 6.0 (5.0 to 6.0) | 12.4 (10.5 to 15.4) | 27.1 (19.7 to 30.4) | 15.3 (14.8 to 15.5) | – | – | – | 36,580 (28,942 to 38,302) | 5,102 (3,931 to 6,092) | 3,912 (3,463 to 4,289) | 31,804 (20,817 to 48,165) | 11,744 (11,211 to 17,603) | – | 183 (178 to 206) |
 | groundbox | `groundbox-macos` | **28.6 (28.5 to 29.4)** | $0.0242 ($0.0242 to $0.0250) | **13.8 (13.7 to 13.9)** | – | 2.7 (2.6 to 2.8) | **12.3 (12.2 to 12.7)** | – | 21.0 (20.0 to 186) | 5.5 (5.4 to 5.7) | – | **1.2 (1.2 to 1.2)** | – | – | – | 98,902 (97,840 to 99,031) | 14,186 (14,137 to 14,313) | 12,140 (11,649 to 14,051) | 113,718 (112,995 to 114,185) | 62,886 (60,886 to 64,214) | – | 38.9 (34.9 to 65.8) |
-| instabox | `instabox-macos` | 41.4 (40.7 to 42.0) | $0.0280 ($0.0273 to $0.0287)\* | 20.5 (20.4 to 20.6) | – | 4.7 (4.5 to 4.8) | 16.2 (15.3 to 17.1) | – | 39.5 (8.0 to 71.0) | 4.1 (4.0 to 4.3) | 17.6 (17.3 to 17.8) | 11.9 (11.1 to 12.8) | – | – | – | 164,503 (164,468 to 164,537) | 3,832 (3,259 to 4,405) | 3,802 (2,168 to 5,435) | 11,766 (11,753 to 11,780) | 4,682 (3,507 to 5,858) | – | 116 (116 to 116) |
+| instabox | `instabox-macos` | 41.8 (36.0 to 41.9) | $0.0280 ($0.0240 to $0.0280)\* | 21.9 (18.5 to 22.5) | – | 4.2 (4.0 to 4.4) | 15.0 (13.4 to 15.6) | – | 8.0 (7.0 to 8.0) | 4.5 (4.0 to 4.8) | 26.0 (25.9 to 29.1) | 19.3 (10.9 to 19.4) | – | – | – | 125,470 (117,847 to 184,734) | 2,994 (2,861 to 5,171) | 3,621 (2,063 to 6,124) | 12,621 (12,109 to 13,245) | 7,342 (7,003 to 8,330) | – | 61.4 (57.8 to 116) |
 | luxor | `luxor-macos-26-small` | 55.3 (50.1 to 57.9) | $0.0747 ($0.0680 to $0.0773) | 30.4 (24.0 to 32.5) | – | 6.5 (5.9 to 6.6) | 19.5 (18.3 to 19.7) | – | 27.0 (26.0 to 27.0) | 4.9 (4.7 to 5.1) | 3.6 (3.1 to 4.6) | 4.0 (3.0 to 4.0) | – | – | – | 107,173 (100,024 to 107,756) | 13,571 (13,550 to 16,967) | 11,901 (10,625 to 14,720) | 97,205 (95,917 to 131,728) | 59,602 (59,095 to 75,994) | – | 500 (442 to 547) |
 | tuist | `tuist-macos` | 31.6 (31.5 to 32.6) | $0.0267 ($0.0267 to $0.0275) | 15.8 (15.8 to 16.6) | – | **2.6 (2.6 to 2.7)** | 13.2 (13.1 to 13.3) | – | 7.0 (7.0 to 195) | 4.1 (4.0 to 4.1) | 2.2 (2.2 to 2.4) | 2.0 (1.8 to 2.1) | – | – | – | **193,120 (191,253 to 195,633)** | 27,829 (26,392 to 30,151) | **30,730 (30,119 to 31,182)** | 93,231 (93,191 to 94,238) | 50,896 (32,546 to 53,760) | – | 418 (398 to 598) |
 | warpbuild | `warp-macos-26-arm64-6x` | 38.0 (37.0 to 45.2) | $0.0800 | 19.9 (19.5 to 24.3) | – | 3.8 (3.7 to 5.2) | 14.3 (13.8 to 15.7) | – | 6.0 (4.0 to 6.0) | 4.1 (4.1 to 4.3) | 30.1 (13.6 to 30.5) | 5.7 (5.4 to 5.8) | – | – | – | 164,917 (163,795 to 179,242) | 8,039 (7,892 to 8,120) | 9,132 (5,665 to 9,246) | 16,328 (15,611 to 17,195) | 8,763 (8,687 to 9,151) | – | 349 (274 to 359) |
