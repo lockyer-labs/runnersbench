@@ -29,12 +29,12 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | Heaven | heaven-4vcpu-ubuntu-2404 | $0.001333 | per second, 1 min minimum | 125 | $0.0028 | 50.7 | 31.3 | 8.4 | 34.1 | 184 | 2.0 | 5.9 | 10.1 | 5.2 | 188 |
 | Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | 127 | $0.0240* | 47.1 | 29.8 | 8.7 | 40.8 | 150 | 10.0 | 9.5 | 12.8 | 27.5 | 42.5 |
 | Ubicloud | ubicloud-standard-4 | $0.004 | per minute, rounded up | 129 | $0.0120 | 49.3 | 29.3 | 8.8 | 38.4 | 136 | 17.0 | 8.6 | 13.2 | 10.8 | 32.9 |
-| Celesto | celesto-large | $0.00133333 | per second | 132 | $0.0029 | 63.6 | 37.1 | 7.9 | 38.3 | 229 | 15.0 | 3.4 | 4.3 | 6.0 | 64.7 |
-| Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 133 | $0.0089 | 53.3 | 26.0 | 5.8 | 36.9 | 243 | 7.0 | 4.7 | 2.7 | 2.5 | 33.5 |
 | Homemade | homemade-small | $0.00054 | per second | 137 | $0.0012* | 54.0 | 43.3 | 9.9 | 32.4 | 201 | 7.0 | 12.3 | 3.3 | 5.3 | 43.5 |
 | Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | 138 | $0.0375* | 51.7 | 30.8 | 8.4 | 46.6 | 155 | 38.0 | 14.3 | 4.8 | 6.8 | – |
 | Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 152 | $0.0035 | 68.7 | 40.6 | 7.0 | 47.6 | 157 | 15.0 | 7.2 | 22.0 | 25.7 | 314 |
 | Groundbox | groundbox-4vcpu | $0.007 | per second | 157 | $0.0183 | 68.9 | 44.9 | 10.9 | 29.0 | 140 | 7.0 | 4.1 | 2.6 | 3.6 | 38.3 |
+| Celesto | celesto-large | $0.00133333 | per second | 159 | $0.0036 | 63.1 | 41.7 | 10.2 | 38.7 | 232 | 9.0 | 3.5 | 4.1 | 5.6 | 83.1 |
+| Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 160 | $0.0107 | 69.9 | 34.0 | 12.3 | 44.7 | 163 | 15.0 | 4.6 | 4.4 | 3.2 | 58.0 |
 | GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 172 | $0.0360* | 61.1 | 40.4 | 11.5 | 60.4 | 185 | 4.0 | 28.0 | 14.2 | 6.0 | 196 |
 | CircleCI | circleci-linux-x86-large | $0.012 | per second | 202 | $0.0404* | 75.0 | 47.9 | 14.6 | 63.4 | – | 4.3 | 15.6 | 3.3 | 3.7 | – |
 | Runloft | runloft-ubuntu-24.04-4cpu | $0.006 | per second | 218 | $0.0218 | 88.2 | 64.2 | 14.2 | 59.8 | – | 9.0 | 8.2 | 13.3 | 9.8 | – |
@@ -98,7 +98,7 @@ Archil, Bitrise, Blacksmith, FlameWill, GitHub, Latchkey, Monk CI, Namespace, Ub
 
 ### Which runners are faster than GitHub's own runners?
 
-On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 16 GB 2.3×, Avrea 8 GB 2.2×, Buildkite 2.1×, Tuist 2.1×, Jog Max 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, boat 2.0×, Archil 1.8×, Depot 1.8×, Beam 1.7×, Jog 1.6×, RunJob 1.6×, Blacksmith 1.5×, WarpBuild 1.5×, Instabox 1.5×, WarpBuild xfast 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, Celesto 1.3×, Checklane 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1× and Groundbox 1.1×. Slower: CircleCI, Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, Groundbox 1.2×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Tuist 5.7×, Avrea 5.6×, Bitrise 4.9×, WarpBuild 4.7×, Blacksmith 4.6×, Depot 4.5×, Instabox 4.3× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
+On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 16 GB 2.3×, Avrea 8 GB 2.2×, Buildkite 2.1×, Tuist 2.1×, Jog Max 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, boat 2.0×, Archil 1.8×, Depot 1.8×, Beam 1.7×, Jog 1.6×, RunJob 1.6×, Blacksmith 1.5×, WarpBuild 1.5×, Instabox 1.5×, WarpBuild xfast 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1×, Celesto 1.1× and Checklane 1.1×. Slower: CircleCI, Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, Groundbox 1.2×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Tuist 5.7×, Avrea 5.6×, Bitrise 4.9×, WarpBuild 4.7×, Blacksmith 4.6×, Depot 4.5×, Instabox 4.3× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
 
 ### Is GitHub's arm64 runner faster than its x64 runner?
 
