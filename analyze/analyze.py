@@ -199,13 +199,13 @@ METRIC_GROUPS = [
         ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),
         ("redis_build", "Redis build (s)", lambda r: get(r, "benchmarks", "compile_redis", "seconds"), False),
         ("docker_build", "Plausible Docker build (s)", docker_seconds("build_seconds"), False),
+        ("docker_cached", "Plausible Docker build, cached (s)", docker_seconds("cached_seconds"), False),
     ]),
     ("CI platform", [
         ("queue", "Queue (s)", lambda r: get(r, "timing", "queue_seconds"), False),
         ("apt_install", "Package install (s)", lambda r: get(r, "benchmarks", "apt_install", "seconds"), False),
         ("cache_restore", "Cache restore 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "restore_seconds"), False),
         ("cache_save", "Cache save 1 GB (s)", lambda r: get(r, "benchmarks", "cache", "save_seconds"), False),
-        ("docker_cached", "Plausible Docker build, cached (s)", docker_seconds("cached_seconds"), False),
     ]),
     ("Hardware tests", [
         ("cpu_single", "CPU 1 thread (events/s)", lambda r: get(r, "benchmarks", "cpu_single", "events_per_second"), True),
