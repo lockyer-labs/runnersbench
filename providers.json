@@ -292,16 +292,16 @@
     {
       "provider": "ravion",
       "name": "Ravion AWS EC2",
-      "label": "ravion/ee=runnersbench-use2/type=ec2-spot/instance_size=m9g.xlarge/image=ubuntu-24/disk_cache=off",
-      "docker_label": "ravion/ee=runnersbench-use2/type=ec2-spot/instance_size=m9g.xlarge/image=ubuntu-24/disk_cache=docker",
+      "label": "ravion/ee=runnersbench-use2/type=ec2-spot/instance_size=m9gd.xlarge/image=ubuntu-24/disk_cache=off",
+      "docker_label": "ravion/ee=runnersbench-use2/type=ec2-spot/instance_size=m9gd.xlarge/image=ubuntu-24/disk_cache=docker",
       "docker_cache": "ravion",
       "label_id": true,
       "arch": "arm64",
-      "price_per_minute": 0.0047445,
+      "price_per_minute": 0.0038305,
       "billing": {"increment_seconds": 1},
       "enabled": true,
       "pricing_caveat": "Runners run on dedicated AWS EC2 Spot instances in your own AWS account, billed directly by AWS; the price adds 30-day average AWS Spot + EBS cost (which fluctuates) to Ravion's $0.002/min fee. The first 10,000 runner minutes each month have no Ravion fee.",
-      "notes": "ravion.com. Ubuntu 24.04 (Ravion runner image), 4 vCPU, 16 GiB, a dedicated m9g.xlarge EC2 Spot instance (AWS Graviton5 / Arm Neoverse-V3) per job in us-east-2 with disk cache off. The Docker build jobs use docker_label instead: each rep's cold and cached builds share a kept disk (disk_cache=docker-<rep>) that Ravion scopes to the run and attempt, so the cached build reuses the default builder's layers, as on Groundbox, and the cold build always starts empty. The label gets a unique id per job (label_id). Price: Ravion's fee of $0.002 a minute (billed per second; no base or seat fees; the first 10,000 runner minutes each month on Team have no Ravion fee), plus AWS Spot + EBS cost for one m9g.xlarge in us-east-2: $0.0770 an hour (30-day time-weighted regional average across us-east-2a/2b/2c from Nov 11 to Dec 11, 2026, ~61% off $0.1957 on-demand; cheapest zone us-east-2c averaged $0.0635) plus $0.08767 an hour for its 50 GiB gp3 root volume at 12,000 IOPS and 500 MB/s ($0.16467 an hour total, or $0.0027445 a minute). That makes $0.0047445 a minute in total. Spot prices fluctuate.",
+      "notes": "ravion.com. Ubuntu 24.04 (Ravion runner image), 4 vCPU, 16 GiB, 237 GB local NVMe SSD, a dedicated m9gd.xlarge EC2 Spot instance (AWS Graviton5 / Arm Neoverse-V3) per job in us-east-2 with disk cache off. Workspace, temp, and Docker use the local NVMe instance store. The Docker build jobs use docker_label instead: each rep's cold and cached builds share a kept disk (disk_cache=docker-<rep>) that Ravion scopes to the run and attempt, so the cached build reuses the default builder's layers, as on Groundbox, and the cold build always starts empty. The label gets a unique id per job (label_id). Price: Ravion's fee of $0.002 a minute (billed per second; no base or seat fees; the first 10,000 runner minutes each month on Team have no Ravion fee), plus AWS Spot + EBS cost for one m9gd.xlarge in us-east-2: $0.0838 an hour (30-day time-weighted regional average across us-east-2a/2b/2c from Nov 11 to Dec 11, 2026, ~67% off $0.2514 on-demand; cheapest zone us-east-2c averaged $0.0697) plus $0.02603 an hour for its 50 GiB gp3 root volume at 3,000 IOPS and 500 MB/s ($0.10983 an hour total, or $0.0018305 a minute). That makes $0.0038305 a minute in total. Spot prices fluctuate.",
       "pricing_source": "https://www.ravion.com/pricing"
     },
     {
