@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T21:28:52.075417+00:00",
+ "generated_at": "2026-12-11T10:11:36.698871+00:00",
  "sample_count": 147,
  "benchmark_versions": [
   6
@@ -126,6 +126,12 @@
    "group": "Real-world workloads"
   },
   {
+   "key": "docker_cached",
+   "label": "Plausible Docker build, cached (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
    "key": "queue",
    "label": "Queue (s)",
    "higher_is_better": false,
@@ -146,12 +152,6 @@
   {
    "key": "cache_save",
    "label": "Cache save 1 GB (s)",
-   "higher_is_better": false,
-   "group": "CI platform"
-  },
-  {
-   "key": "docker_cached",
-   "label": "Plausible Docker build, cached (s)",
    "higher_is_better": false,
    "group": "CI platform"
   },
@@ -241,11 +241,11 @@
     "posthog_lint": 3.712229377000007,
     "redis_build": 19.300090597000008,
     "docker_build": 109.880323256,
+    "docker_cached": 23.392170429,
     "queue": 14.0,
     "apt_install": 4.246744836000001,
     "cache_restore": 2.3512799739837646,
     "cache_save": 2.411903142929077,
-    "docker_cached": 23.392170429,
     "cpu_single": 13671.54,
     "cpu_multi": 50574.87,
     "memory": 85245.27,
@@ -285,6 +285,10 @@
      108.87701844399999,
      119.489320497
     ],
+    "docker_cached": [
+     23.093829222,
+     23.585411395000005
+    ],
     "queue": [
      14.0,
      14.0
@@ -300,10 +304,6 @@
     "cache_save": [
      2.3959033489227295,
      2.4298691749572754
-    ],
-    "docker_cached": [
-     23.093829222,
-     23.585411395000005
     ],
     "cpu_single": [
      13449.47,
@@ -376,11 +376,11 @@
     "posthog_lint": 11.814049090999998,
     "redis_build": 54.41263543000002,
     "docker_build": 291.763787121,
+    "docker_cached": 53.039675844,
     "queue": 12.0,
     "apt_install": 13.003575681999997,
     "cache_restore": 5.533331632614136,
     "cache_save": 4.226297855377197,
-    "docker_cached": 53.039675844,
     "cpu_single": 927.66,
     "cpu_multi": 3648.86,
     "memory": 56139.81,
@@ -420,6 +420,10 @@
      284.421479692,
      297.21960088099996
     ],
+    "docker_cached": [
+     52.029565702,
+     99.03425280200001
+    ],
     "queue": [
      11.0,
      12.0
@@ -435,10 +439,6 @@
     "cache_save": [
      3.830150842666626,
      4.343777418136597
-    ],
-    "docker_cached": [
-     52.029565702,
-     99.03425280200001
     ],
     "cpu_single": [
      926.63,
@@ -511,11 +511,11 @@
     "posthog_lint": 7.540367766000003,
     "redis_build": 38.540680218000006,
     "docker_build": 159.721440846,
+    "docker_cached": 34.892134105,
     "queue": 3.0,
     "apt_install": 4.304285142000001,
     "cache_restore": 2.621480703353882,
     "cache_save": 4.0488691329956055,
-    "docker_cached": 34.892134105,
     "cpu_single": 3334.17,
     "cpu_multi": 13176.39,
     "memory": 99148.88,
@@ -555,6 +555,10 @@
      159.618430652,
      160.563212803
     ],
+    "docker_cached": [
+     34.772882743,
+     34.999121837000004
+    ],
     "queue": [
      3.0,
      3.0
@@ -570,10 +574,6 @@
     "cache_save": [
      3.164619207382202,
      4.120387315750122
-    ],
-    "docker_cached": [
-     34.772882743,
-     34.999121837000004
     ],
     "cpu_single": [
      3333.65,
@@ -647,11 +647,11 @@
     "posthog_lint": 7.842865392000007,
     "redis_build": 40.335244429,
     "docker_build": 170.801542459,
+    "docker_cached": 30.914787587,
     "queue": 38.0,
     "apt_install": 14.29416642999999,
     "cache_restore": 4.1445324420928955,
     "cache_save": 6.1279261112213135,
-    "docker_cached": 30.914787587,
     "cpu_single": 3328.59,
     "cpu_multi": 13281.75,
     "memory": 87892.32,
@@ -691,6 +691,10 @@
      161.850799661,
      173.838559752
     ],
+    "docker_cached": [
+     29.703583006000002,
+     32.125992167999996
+    ],
     "queue": [
      37.0,
      41.0
@@ -706,10 +710,6 @@
     "cache_save": [
      5.6858837604522705,
      7.382113456726074
-    ],
-    "docker_cached": [
-     29.703583006000002,
-     32.125992167999996
     ],
     "cpu_single": [
      3015.44,
@@ -782,11 +782,11 @@
     "posthog_lint": 9.184956738999993,
     "redis_build": 45.569639877999975,
     "docker_build": 208.697543344,
+    "docker_cached": 189.47366109,
     "queue": 6.0,
     "apt_install": 13.74799922699998,
     "cache_restore": 6.348897695541382,
     "cache_save": 4.583187580108643,
-    "docker_cached": 189.47366109,
     "cpu_single": 3959.54,
     "cpu_multi": 15756.51,
     "memory": 106243.63,
@@ -826,6 +826,10 @@
      198.192004762,
      211.96908674600002
     ],
+    "docker_cached": [
+     53.04677891699998,
+     193.423694171
+    ],
     "queue": [
      6.0,
      6.0
@@ -841,10 +845,6 @@
     "cache_save": [
      4.351467609405518,
      5.483854055404663
-    ],
-    "docker_cached": [
-     53.04677891699998,
-     193.423694171
     ],
     "cpu_single": [
      3957.73,
@@ -917,11 +917,11 @@
     "posthog_lint": 7.54582690299992,
     "redis_build": 37.740477782,
     "docker_build": 169.023721536,
+    "docker_cached": 171.205477133,
     "queue": 26.0,
     "apt_install": 18.182685290000002,
     "cache_restore": 8.404917001724243,
     "cache_save": 4.078668832778931,
-    "docker_cached": 171.205477133,
     "cpu_single": 3568.0,
     "cpu_multi": 14228.83,
     "memory": 106074.65,
@@ -961,6 +961,10 @@
      167.93402380999999,
      172.782735461
     ],
+    "docker_cached": [
+     170.375039473,
+     172.29752928300002
+    ],
     "queue": [
      26.0,
      27.0
@@ -976,10 +980,6 @@
     "cache_save": [
      3.909843921661377,
      4.243117570877075
-    ],
-    "docker_cached": [
-     170.375039473,
-     172.29752928300002
     ],
     "cpu_single": [
      3566.89,
@@ -1052,11 +1052,11 @@
     "posthog_lint": 14.854457411999995,
     "redis_build": 74.88012124900001,
     "docker_build": 400.34966781500003,
+    "docker_cached": 72.147038721,
     "queue": 21.0,
     "apt_install": 22.241885841000006,
     "cache_restore": 12.294312715530396,
     "cache_save": 11.548698902130127,
-    "docker_cached": 72.147038721,
     "cpu_single": 3349.38,
     "cpu_multi": 13229.47,
     "memory": 58564.48,
@@ -1096,6 +1096,10 @@
      348.86818460899997,
      419.76842626399997
     ],
+    "docker_cached": [
+     70.633809992,
+     82.18054064
+    ],
     "queue": [
      21.0,
      22.0
@@ -1111,10 +1115,6 @@
     "cache_save": [
      9.562198162078857,
      12.423617601394653
-    ],
-    "docker_cached": [
-     70.633809992,
-     82.18054064
     ],
     "cpu_single": [
      3328.74,
@@ -1187,11 +1187,11 @@
     "posthog_lint": 7.387820889999944,
     "redis_build": 44.643214838000034,
     "docker_build": 160.174427696,
+    "docker_cached": 40.218498886999996,
     "queue": 31.0,
     "apt_install": 26.483270701000002,
     "cache_restore": 4.580165147781372,
     "cache_save": 3.8161730766296387,
-    "docker_cached": 40.218498886999996,
     "cpu_single": 3332.69,
     "cpu_multi": 13287.15,
     "memory": 88892.47,
@@ -1231,6 +1231,10 @@
      157.90972009700002,
      177.627331894
     ],
+    "docker_cached": [
+     40.039067622000005,
+     40.84081908000001
+    ],
     "queue": [
      22.0,
      58.0
@@ -1246,10 +1250,6 @@
     "cache_save": [
      3.0164308547973633,
      5.154576301574707
-    ],
-    "docker_cached": [
-     40.039067622000005,
-     40.84081908000001
     ],
     "cpu_single": [
      3329.88,
@@ -1322,11 +1322,11 @@
     "posthog_lint": 2.6929437079999943,
     "redis_build": 13.321023083,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 26.0,
     "apt_install": 4.097455500000002,
     "cache_restore": 2.887854814529419,
     "cache_save": 2.9096930027008057,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 112726.92,
@@ -1360,6 +1360,7 @@
      13.58806979100001
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      25.0,
      35.0
@@ -1376,7 +1377,6 @@
      2.7987771034240723,
      3.018073797225952
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -1439,11 +1439,11 @@
     "posthog_lint": 3.041986874999999,
     "redis_build": 15.556742583000016,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 34.0,
     "apt_install": 11.139295957999998,
     "cache_restore": 5.48900294303894,
     "cache_save": 8.92812705039978,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 119525.24,
@@ -1477,6 +1477,7 @@
      16.096391834000002
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      32.0,
      34.0
@@ -1493,7 +1494,6 @@
      8.139312028884888,
      9.672523975372314
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -1556,11 +1556,11 @@
     "posthog_lint": 3.4544525419999914,
     "redis_build": 16.016445417,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 30.0,
     "apt_install": 2.604704583,
     "cache_restore": 4.61860990524292,
     "cache_save": 2.913806200027466,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 168692.24,
@@ -1594,6 +1594,7 @@
      17.942879040999998
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      29.0,
      36.0
@@ -1610,7 +1611,6 @@
      2.649770736694336,
      2.9318368434906006
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -1673,11 +1673,11 @@
     "posthog_lint": 3.823786083999998,
     "redis_build": 14.942517916000014,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 10.0,
     "apt_install": 4.8256165000000095,
     "cache_restore": 3.1378729343414307,
     "cache_save": 3.8891279697418213,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 57893.49,
@@ -1711,6 +1711,7 @@
      14.964601041999998
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      8.0,
      10.0
@@ -1727,7 +1728,6 @@
      3.85532283782959,
      3.8944811820983887
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -1790,11 +1790,11 @@
     "posthog_lint": 20.62017054100002,
     "redis_build": 46.176551666999956,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 6.0,
     "apt_install": 12.435213832999978,
     "cache_restore": 27.056676149368286,
     "cache_save": 15.316593170166016,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 36579.86,
@@ -1828,6 +1828,7 @@
      67.66389837500003
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      5.0,
      6.0
@@ -1844,7 +1845,6 @@
      14.789128065109253,
      15.497339963912964
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -1907,11 +1907,11 @@
     "posthog_lint": 2.6599196250000148,
     "redis_build": 12.277495958000003,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 21.0,
     "apt_install": 5.525509750000005,
     "cache_restore": null,
     "cache_save": 1.2373700141906738,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 98901.79,
@@ -1945,6 +1945,7 @@
      12.668864374999998
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      20.0,
      186.0
@@ -1958,7 +1959,6 @@
      1.1890838146209717,
      1.2387568950653076
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -2021,11 +2021,11 @@
     "posthog_lint": 4.242570459000035,
     "redis_build": 14.981289082999979,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 8.0,
     "apt_install": 4.538881708000076,
     "cache_restore": 25.993100881576538,
     "cache_save": 19.327800035476685,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 125469.81,
@@ -2059,6 +2059,7 @@
      15.632807749999984
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      7.0,
      8.0
@@ -2075,7 +2076,6 @@
      10.940495014190674,
      19.415746927261353
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -2138,11 +2138,11 @@
     "posthog_lint": 6.485254832999999,
     "redis_build": 19.49455879200002,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 27.0,
     "apt_install": 4.883095583999989,
     "cache_restore": 3.6378111839294434,
     "cache_save": 3.9757790565490723,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 107173.01,
@@ -2176,6 +2176,7 @@
      19.66356108299999
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      26.0,
      27.0
@@ -2192,7 +2193,6 @@
      2.988247871398926,
      3.9912638664245605
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -2255,11 +2255,11 @@
     "posthog_lint": 2.6289585420008734,
     "redis_build": 13.194172582999954,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 7.0,
     "apt_install": 4.079976875000057,
     "cache_restore": 2.209028959274292,
     "cache_save": 2.045799970626831,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 193120.19,
@@ -2293,6 +2293,7 @@
      13.271936334000003
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      7.0,
      195.0
@@ -2309,7 +2310,6 @@
      1.7909672260284424,
      2.1037650108337402
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -2372,11 +2372,11 @@
     "posthog_lint": 3.779437417000281,
     "redis_build": 14.32371670800012,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 6.0,
     "apt_install": 4.108759250000276,
     "cache_restore": 30.116323232650757,
     "cache_save": 5.729021787643433,
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": 164917.01,
@@ -2410,6 +2410,7 @@
      15.655789499999628
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      4.0,
      6.0
@@ -2426,7 +2427,6 @@
      5.370024919509888,
      5.842708110809326
     ],
-    "docker_cached": null,
     "cpu_single": null,
     "cpu_multi": null,
     "memory": [
@@ -2489,11 +2489,11 @@
     "posthog_lint": 6.1063059689999974,
     "redis_build": 26.290796393000022,
     "docker_build": 140.565014758,
+    "docker_cached": 149.8484713365,
     "queue": 8.0,
     "apt_install": 4.505802961999997,
     "cache_restore": 17.9667866230011,
     "cache_save": 6.232208967208862,
-    "docker_cached": 149.8484713365,
     "cpu_single": 5603.16,
     "cpu_multi": 22187.38,
     "memory": 108510.6,
@@ -2533,6 +2533,10 @@
      138.709674793,
      141.004815834
     ],
+    "docker_cached": [
+     147.940411708,
+     151.75653096500002
+    ],
     "queue": [
      8.0,
      8.0
@@ -2548,10 +2552,6 @@
     "cache_save": [
      5.765927314758301,
      6.896434545516968
-    ],
-    "docker_cached": [
-     147.940411708,
-     151.75653096500002
     ],
     "cpu_single": [
      5588.8,
@@ -2624,11 +2624,11 @@
     "posthog_lint": 4.885102754000005,
     "redis_build": 22.612103135000012,
     "docker_build": 105.424461295,
+    "docker_cached": 22.327138068999997,
     "queue": 8.0,
     "apt_install": 3.1210696350000013,
     "cache_restore": 2.3412675857543945,
     "cache_save": 3.8730733394622803,
-    "docker_cached": 22.327138068999997,
     "cpu_single": 6778.3,
     "cpu_multi": 26808.06,
     "memory": 21313.26,
@@ -2668,6 +2668,10 @@
      105.29614851400001,
      106.088958499
     ],
+    "docker_cached": [
+     22.109806089,
+     22.794679153999997
+    ],
     "queue": [
      8.0,
      9.0
@@ -2683,10 +2687,6 @@
     "cache_save": [
      3.7924938201904297,
      3.9601612091064453
-    ],
-    "docker_cached": [
-     22.109806089,
-     22.794679153999997
     ],
     "cpu_single": [
      6763.8,
@@ -2759,11 +2759,11 @@
     "posthog_lint": 4.911673609000019,
     "redis_build": 22.695173444000005,
     "docker_build": 107.33475553000001,
+    "docker_cached": 22.457854799,
     "queue": 9.0,
     "apt_install": 3.478242881,
     "cache_restore": 2.429774284362793,
     "cache_save": 3.8541007041931152,
-    "docker_cached": 22.457854799,
     "cpu_single": 6463.11,
     "cpu_multi": 25306.38,
     "memory": 16962.9,
@@ -2803,6 +2803,10 @@
      106.944039485,
      108.333528793
     ],
+    "docker_cached": [
+     22.179322997,
+     22.819293057
+    ],
     "queue": [
      9.0,
      11.0
@@ -2818,10 +2822,6 @@
     "cache_save": [
      3.8336479663848877,
      3.93380069732666
-    ],
-    "docker_cached": [
-     22.179322997,
-     22.819293057
     ],
     "cpu_single": [
      6380.01,
@@ -2894,11 +2894,11 @@
     "posthog_lint": 5.862524351000047,
     "redis_build": 36.188146665999994,
     "docker_build": 117.62859214899999,
+    "docker_cached": 123.62538115999999,
     "queue": 36.0,
     "apt_install": 7.1711349259999935,
     "cache_restore": 15.25450611114502,
     "cache_save": 6.395858526229858,
-    "docker_cached": 123.62538115999999,
     "cpu_single": 6901.45,
     "cpu_multi": 26615.91,
     "memory": 17365.15,
@@ -2938,6 +2938,10 @@
      112.527590788,
      127.076720305
     ],
+    "docker_cached": [
+     122.925338819,
+     127.70363239
+    ],
     "queue": [
      36.0,
      36.0
@@ -2953,10 +2957,6 @@
     "cache_save": [
      5.097818374633789,
      11.671580076217651
-    ],
-    "docker_cached": [
-     122.925338819,
-     127.70363239
     ],
     "cpu_single": [
      6247.72,
@@ -3029,11 +3029,11 @@
     "posthog_lint": 8.372876597999998,
     "redis_build": 46.589220246,
     "docker_build": 155.035849992,
+    "docker_cached": null,
     "queue": 38.0,
     "apt_install": 14.260051034,
     "cache_restore": 4.830359220504761,
     "cache_save": 6.818605422973633,
-    "docker_cached": null,
     "cpu_single": 4828.68,
     "cpu_multi": 9933.21,
     "memory": 31020.33,
@@ -3073,6 +3073,7 @@
      144.30854485900002,
      162.410311749
     ],
+    "docker_cached": null,
     "queue": [
      38.0,
      41.0
@@ -3089,7 +3090,6 @@
      6.479940176010132,
      6.9747326374053955
     ],
-    "docker_cached": null,
     "cpu_single": [
      4811.79,
      5118.8
@@ -3161,11 +3161,11 @@
     "posthog_lint": 6.7963201359999985,
     "redis_build": 36.635340420999995,
     "docker_build": 144.308737112,
+    "docker_cached": 25.463095346000003,
     "queue": 10.0,
     "apt_install": 11.815661546999998,
     "cache_restore": 3.5232388973236084,
     "cache_save": 3.27128267288208,
-    "docker_cached": 25.463095346000003,
     "cpu_single": 5644.83,
     "cpu_multi": 21548.58,
     "memory": 12411.43,
@@ -3205,6 +3205,10 @@
      134.130046717,
      153.320228033
     ],
+    "docker_cached": [
+     24.605139201,
+     27.309521889000003
+    ],
     "queue": [
      10.0,
      10.0
@@ -3220,10 +3224,6 @@
     "cache_save": [
      3.1082301139831543,
      3.7965924739837646
-    ],
-    "docker_cached": [
-     24.605139201,
-     27.309521889000003
     ],
     "cpu_single": [
      5253.36,
@@ -3296,11 +3296,11 @@
     "posthog_lint": 5.5033786529998,
     "redis_build": 27.732887619999985,
     "docker_build": 163.442493894,
+    "docker_cached": 33.01570709800001,
     "queue": 8.0,
     "apt_install": 6.1767061420000005,
     "cache_restore": 1.9290688037872314,
     "cache_save": 5.3958470821380615,
-    "docker_cached": 33.01570709800001,
     "cpu_single": 6266.0,
     "cpu_multi": 24708.62,
     "memory": 12906.11,
@@ -3340,6 +3340,10 @@
      140.171559845,
      164.194027462
     ],
+    "docker_cached": [
+     30.209196119000012,
+     33.62054864299995
+    ],
     "queue": [
      7.0,
      9.0
@@ -3355,10 +3359,6 @@
     "cache_save": [
      5.262518882751465,
      6.038393259048462
-    ],
-    "docker_cached": [
-     30.209196119000012,
-     33.62054864299995
     ],
     "cpu_single": [
      6245.94,
@@ -3431,11 +3431,11 @@
     "posthog_lint": 5.416877582,
     "redis_build": 23.446928971000006,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 5.62,
     "apt_install": 4.33529283,
     "cache_restore": 4.9450578689575195,
     "cache_save": 4.787914991378784,
-    "docker_cached": null,
     "cpu_single": 6819.52,
     "cpu_multi": 26877.19,
     "memory": 14143.14,
@@ -3472,6 +3472,7 @@
      23.45685131799999
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      5.348,
      10.725
@@ -3488,7 +3489,6 @@
      4.4977195262908936,
      5.717584133148193
     ],
-    "docker_cached": null,
     "cpu_single": [
      6805.95,
      6884.25
@@ -3561,11 +3561,11 @@
     "posthog_lint": 10.179061865999984,
     "redis_build": 38.71881861599999,
     "docker_build": 232.300943099,
+    "docker_cached": 83.085455736,
     "queue": 9.0,
     "apt_install": 3.4907528019999994,
     "cache_restore": 4.095280170440674,
     "cache_save": 5.645868301391602,
-    "docker_cached": 83.085455736,
     "cpu_single": 4315.79,
     "cpu_multi": 17079.57,
     "memory": 43749.53,
@@ -3605,6 +3605,10 @@
      229.399903999,
      293.33792832
     ],
+    "docker_cached": [
+     69.688444176,
+     85.498551016
+    ],
     "queue": [
      9.0,
      16.0
@@ -3620,10 +3624,6 @@
     "cache_save": [
      5.360159158706665,
      5.888108253479004
-    ],
-    "docker_cached": [
-     69.688444176,
-     85.498551016
     ],
     "cpu_single": [
      4308.18,
@@ -3696,11 +3696,11 @@
     "posthog_lint": 12.297059966999967,
     "redis_build": 44.682777604999984,
     "docker_build": 163.116813953,
+    "docker_cached": 57.969280338999994,
     "queue": 15.0,
     "apt_install": 4.572125762999999,
     "cache_restore": 4.383162260055542,
     "cache_save": 3.1688973903656006,
-    "docker_cached": 57.969280338999994,
     "cpu_single": 6160.54,
     "cpu_multi": 20434.6,
     "memory": 10156.07,
@@ -3740,6 +3740,10 @@
      161.118359525,
      203.148246924
     ],
+    "docker_cached": [
+     46.928614452000005,
+     58.52316774
+    ],
     "queue": [
      15.0,
      18.0
@@ -3755,10 +3759,6 @@
     "cache_save": [
      2.7395410537719727,
      4.355919122695923
-    ],
-    "docker_cached": [
-     46.928614452000005,
-     58.52316774
     ],
     "cpu_single": [
      5918.23,
@@ -3831,11 +3831,11 @@
     "posthog_lint": 14.556667472000015,
     "redis_build": 63.42407805100001,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 4.339,
     "apt_install": 15.58377264,
     "cache_restore": 3.321495294570923,
     "cache_save": 3.704897165298462,
-    "docker_cached": null,
     "cpu_single": 2974.62,
     "cpu_multi": 6184.89,
     "memory": 23567.4,
@@ -3872,6 +3872,7 @@
      65.730226687
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      3.435,
      9.298
@@ -3888,7 +3889,6 @@
      3.6903295516967773,
      3.7797255516052246
     ],
-    "docker_cached": null,
     "cpu_single": [
      2963.65,
      2974.94
@@ -3960,11 +3960,11 @@
     "posthog_lint": 7.263396080000007,
     "redis_build": 29.557981855999998,
     "docker_build": 125.32833201799998,
+    "docker_cached": 33.019325504,
     "queue": 3.0,
     "apt_install": 3.2022081359999994,
     "cache_restore": 2.616560697555542,
     "cache_save": 4.1599440574646,
-    "docker_cached": 33.019325504,
     "cpu_single": 5331.59,
     "cpu_multi": 21093.92,
     "memory": 33425.26,
@@ -4004,6 +4004,10 @@
      123.83557367499999,
      125.34934504200001
     ],
+    "docker_cached": [
+     32.643737626,
+     33.075285378000004
+    ],
     "queue": [
      3.0,
      11.0
@@ -4019,10 +4023,6 @@
     "cache_save": [
      3.8556759357452393,
      4.680413484573364
-    ],
-    "docker_cached": [
-     32.643737626,
-     33.075285378000004
     ],
     "cpu_single": [
      5095.43,
@@ -4096,11 +4096,11 @@
     "posthog_lint": 11.459319927999992,
     "redis_build": 60.42084503399997,
     "docker_build": 184.77051963899999,
+    "docker_cached": 196.425020287,
     "queue": 4.0,
     "apt_install": 27.958745741,
     "cache_restore": 14.23347544670105,
     "cache_save": 5.972933053970337,
-    "docker_cached": 196.425020287,
     "cpu_single": 3299.42,
     "cpu_multi": 6944.81,
     "memory": 27023.69,
@@ -4140,6 +4140,10 @@
      174.966230377,
      213.479683522
     ],
+    "docker_cached": [
+     56.676614583,
+     280.02162734300003
+    ],
     "queue": [
      4.0,
      4.0
@@ -4155,10 +4159,6 @@
     "cache_save": [
      5.544033765792847,
      9.350692510604858
-    ],
-    "docker_cached": [
-     56.676614583,
-     280.02162734300003
     ],
     "cpu_single": [
      3294.99,
@@ -4231,11 +4231,11 @@
     "posthog_lint": 10.921287438,
     "redis_build": 29.03891385700001,
     "docker_build": 140.10263726800002,
+    "docker_cached": 38.317423531,
     "queue": 7.0,
     "apt_install": 4.133828278999999,
     "cache_restore": 2.5979514122009277,
     "cache_save": 3.5880868434906006,
-    "docker_cached": 38.317423531,
     "cpu_single": 6831.84,
     "cpu_multi": 26185.19,
     "memory": 10905.56,
@@ -4275,6 +4275,10 @@
      136.626379111,
      157.39920418300002
     ],
+    "docker_cached": [
+     35.535954387000004,
+     38.430471824
+    ],
     "queue": [
      7.0,
      7.0
@@ -4290,10 +4294,6 @@
     "cache_save": [
      2.206381320953369,
      3.6345160007476807
-    ],
-    "docker_cached": [
-     35.535954387000004,
-     38.430471824
     ],
     "cpu_single": [
      6642.92,
@@ -4366,11 +4366,11 @@
     "posthog_lint": 8.386850972998218,
     "redis_build": 34.06421449099798,
     "docker_build": 184.47134109099989,
+    "docker_cached": 188.06407460600008,
     "queue": 2.0,
     "apt_install": 5.930159343999549,
     "cache_restore": 10.131186962127686,
     "cache_save": 5.235981702804565,
-    "docker_cached": 188.06407460600008,
     "cpu_single": 4707.39,
     "cpu_multi": 18067.35,
     "memory": 90147.43,
@@ -4410,6 +4410,10 @@
      184.19930494300024,
      189.1216882120002
     ],
+    "docker_cached": [
+     53.99901846700004,
+     188.78030354099997
+    ],
     "queue": [
      2.0,
      2.0
@@ -4425,10 +4429,6 @@
     "cache_save": [
      5.166694164276123,
      5.553377151489258
-    ],
-    "docker_cached": [
-     53.99901846700004,
-     188.78030354099997
     ],
     "cpu_single": [
      4649.23,
@@ -4501,11 +4501,11 @@
     "posthog_lint": 9.878843048000007,
     "redis_build": 32.44050090799999,
     "docker_build": 201.02463667499998,
+    "docker_cached": 43.49857374599999,
     "queue": 7.0,
     "apt_install": 12.308765756,
     "cache_restore": 3.301506519317627,
     "cache_save": 5.279850721359253,
-    "docker_cached": 43.49857374599999,
     "cpu_single": 5432.12,
     "cpu_multi": 20630.99,
     "memory": 8059.93,
@@ -4545,6 +4545,10 @@
      195.930109835,
      206.747285144
     ],
+    "docker_cached": [
+     42.555559802999994,
+     43.919261105000004
+    ],
     "queue": [
      7.0,
      7.0
@@ -4560,10 +4564,6 @@
     "cache_save": [
      4.531470537185669,
      5.474989891052246
-    ],
-    "docker_cached": [
-     42.555559802999994,
-     43.919261105000004
     ],
     "cpu_single": [
      5422.53,
@@ -4636,11 +4636,11 @@
     "posthog_lint": 8.04830132799998,
     "redis_build": 33.799650643999996,
     "docker_build": 161.91500667900002,
+    "docker_cached": 59.62645585200001,
     "queue": 11.0,
     "apt_install": 15.875518949999993,
     "cache_restore": 29.70951223373413,
     "cache_save": 7.233994483947754,
-    "docker_cached": 59.62645585200001,
     "cpu_single": 4601.06,
     "cpu_multi": 18248.88,
     "memory": 27320.46,
@@ -4680,6 +4680,10 @@
      159.596207258,
      180.175931328
     ],
+    "docker_cached": [
+     51.992862317000004,
+     83.119028926
+    ],
     "queue": [
      8.0,
      12.0
@@ -4695,10 +4699,6 @@
     "cache_save": [
      6.739970684051514,
      13.570735216140747
-    ],
-    "docker_cached": [
-     51.992862317000004,
-     83.119028926
     ],
     "cpu_single": [
      4599.81,
@@ -4771,11 +4771,11 @@
     "posthog_lint": 5.896101821000002,
     "redis_build": 31.988926495000015,
     "docker_build": 154.78142250399998,
+    "docker_cached": 49.111270642,
     "queue": 12.0,
     "apt_install": 11.863978499000002,
     "cache_restore": 4.0073676109313965,
     "cache_save": 13.211277484893799,
-    "docker_cached": 49.111270642,
     "cpu_single": 6060.32,
     "cpu_multi": 23847.24,
     "memory": 19636.44,
@@ -4815,6 +4815,10 @@
      151.295500888,
      197.397554742
     ],
+    "docker_cached": [
+     43.980547576,
+     58.888917078000006
+    ],
     "queue": [
      12.0,
      13.0
@@ -4830,10 +4834,6 @@
     "cache_save": [
      12.7825288772583,
      13.887919425964355
-    ],
-    "docker_cached": [
-     43.980547576,
-     58.888917078000006
     ],
     "cpu_single": [
      6022.47,
@@ -4906,11 +4906,11 @@
     "posthog_lint": 5.162531323000053,
     "redis_build": 23.72294350200002,
     "docker_build": 140.54834998,
+    "docker_cached": 44.905358632,
     "queue": 9.0,
     "apt_install": 11.725222708999997,
     "cache_restore": 3.8329997062683105,
     "cache_save": 13.30154299736023,
-    "docker_cached": 44.905358632,
     "cpu_single": 6737.96,
     "cpu_multi": 26481.22,
     "memory": 23160.84,
@@ -4950,6 +4950,10 @@
      134.987220263,
      154.05338833899998
     ],
+    "docker_cached": [
+     44.415785073,
+     58.297471179
+    ],
     "queue": [
      9.0,
      11.0
@@ -4965,10 +4969,6 @@
     "cache_save": [
      12.352551460266113,
      13.504058122634888
-    ],
-    "docker_cached": [
-     44.415785073,
-     58.297471179
     ],
     "cpu_single": [
      6418.69,
@@ -5041,11 +5041,11 @@
     "posthog_lint": 13.57024399800001,
     "redis_build": 81.88652185299998,
     "docker_build": 252.733127365,
+    "docker_cached": 63.038324523,
     "queue": 20.0,
     "apt_install": 36.110797254,
     "cache_restore": 5.8900017738342285,
     "cache_save": 4.325511455535889,
-    "docker_cached": 63.038324523,
     "cpu_single": 4075.9,
     "cpu_multi": 9112.41,
     "memory": 21137.42,
@@ -5085,6 +5085,10 @@
      241.24779264299968,
      255.602786415
     ],
+    "docker_cached": [
+     62.256561260999995,
+     63.74793423999995
+    ],
     "queue": [
      1.0,
      49.0
@@ -5100,10 +5104,6 @@
     "cache_save": [
      4.115905046463013,
      4.719728946685791
-    ],
-    "docker_cached": [
-     62.256561260999995,
-     63.74793423999995
     ],
     "cpu_single": [
      4072.76,
@@ -5176,11 +5176,11 @@
     "posthog_lint": 5.026444361999999,
     "redis_build": 23.24310610500001,
     "docker_build": 111.09974840299999,
+    "docker_cached": 22.024654030000004,
     "queue": 7.0,
     "apt_install": 2.5788038170000007,
     "cache_restore": 1.6386404037475586,
     "cache_save": 3.7465786933898926,
-    "docker_cached": 22.024654030000004,
     "cpu_single": 6844.45,
     "cpu_multi": 26907.14,
     "memory": 21408.94,
@@ -5220,6 +5220,10 @@
      111.066270416,
      115.81115217299998
     ],
+    "docker_cached": [
+     21.897986452,
+     22.456476519
+    ],
     "queue": [
      7.0,
      8.0
@@ -5235,10 +5239,6 @@
     "cache_save": [
      3.375915050506592,
      3.9440431594848633
-    ],
-    "docker_cached": [
-     21.897986452,
-     22.456476519
     ],
     "cpu_single": [
      6804.36,
@@ -5311,11 +5311,11 @@
     "posthog_lint": 8.661769670000467,
     "redis_build": 40.75421063499999,
     "docker_build": 149.900767504,
+    "docker_cached": 42.46441787100002,
     "queue": 10.0,
     "apt_install": 9.495785221000006,
     "cache_restore": 12.750143051147461,
     "cache_save": 27.481870651245117,
-    "docker_cached": 42.46441787100002,
     "cpu_single": 5121.93,
     "cpu_multi": 10695.4,
     "memory": 31351.46,
@@ -5355,6 +5355,10 @@
      149.25534670999997,
      151.052283231
     ],
+    "docker_cached": [
+     41.90256206600003,
+     43.92006653100003
+    ],
     "queue": [
      10.0,
      10.0
@@ -5370,10 +5374,6 @@
     "cache_save": [
      25.608531951904297,
      28.180619716644287
-    ],
-    "docker_cached": [
-     41.90256206600003,
-     43.92006653100003
     ],
     "cpu_single": [
      5111.11,
@@ -5446,11 +5446,11 @@
     "posthog_lint": 5.081689404999999,
     "redis_build": 24.809293052000015,
     "docker_build": 192.347352092,
+    "docker_cached": null,
     "queue": 12.0,
     "apt_install": 3.6011322089999993,
     "cache_restore": 7.372868776321411,
     "cache_save": 4.131179094314575,
-    "docker_cached": null,
     "cpu_single": 6832.52,
     "cpu_multi": 26209.51,
     "memory": 9573.52,
@@ -5490,6 +5490,7 @@
      145.558781972,
      211.409264
     ],
+    "docker_cached": null,
     "queue": [
      12.0,
      12.0
@@ -5506,7 +5507,6 @@
      4.027249097824097,
      4.441866159439087
     ],
-    "docker_cached": null,
     "cpu_single": [
      6720.92,
      6853.17
@@ -5578,11 +5578,11 @@
     "posthog_lint": 7.004612107999996,
     "redis_build": 47.62163754100001,
     "docker_build": 157.32296964800003,
+    "docker_cached": 314.103210021,
     "queue": 15.0,
     "apt_install": 7.175257212999995,
     "cache_restore": 22.046735048294067,
     "cache_save": 25.67225193977356,
-    "docker_cached": 314.103210021,
     "cpu_single": 3785.78,
     "cpu_multi": 15013.44,
     "memory": 47874.39,
@@ -5622,6 +5622,10 @@
      156.519281472,
      159.953146903
     ],
+    "docker_cached": [
+     287.12880115800004,
+     314.590227774
+    ],
     "queue": [
      13.0,
      15.0
@@ -5637,10 +5641,6 @@
     "cache_save": [
      12.911624908447266,
      26.32488512992859
-    ],
-    "docker_cached": [
-     287.12880115800004,
-     314.590227774
     ],
     "cpu_single": [
      3766.43,
@@ -5713,11 +5713,11 @@
     "posthog_lint": 5.476753244999998,
     "redis_build": 27.30212653800001,
     "docker_build": 295.36992264400004,
+    "docker_cached": 89.683640499,
     "queue": 15.0,
     "apt_install": 18.990486265,
     "cache_restore": 38.726372957229614,
     "cache_save": 7.713586330413818,
-    "docker_cached": 89.683640499,
     "cpu_single": 1221.1,
     "cpu_multi": 14563.83,
     "memory": 68345.0,
@@ -5754,6 +5754,10 @@
      193.783395507,
      295.86802131400003
     ],
+    "docker_cached": [
+     86.67423609299999,
+     96.228607374
+    ],
     "queue": [
      13.0,
      15.0
@@ -5769,10 +5773,6 @@
     "cache_save": [
      1.4888057708740234,
      7.7660298347473145
-    ],
-    "docker_cached": [
-     86.67423609299999,
-     96.228607374
     ],
     "cpu_single": [
      1211.12,
@@ -5845,11 +5845,11 @@
     "posthog_lint": 14.238498877020902,
     "redis_build": 59.849777206996805,
     "docker_build": null,
+    "docker_cached": null,
     "queue": 9.0,
     "apt_install": 8.211709976996644,
     "cache_restore": 13.26535439491272,
     "cache_save": 9.832311868667603,
-    "docker_cached": null,
     "cpu_single": 3659.48,
     "cpu_multi": 14173.28,
     "memory": 46126.33,
@@ -5886,6 +5886,7 @@
      60.220532671010005
     ],
     "docker_build": null,
+    "docker_cached": null,
     "queue": [
      9.0,
      10.0
@@ -5902,7 +5903,6 @@
      7.997055292129517,
      11.591380596160889
     ],
-    "docker_cached": null,
     "cpu_single": [
      3585.09,
      4160.06
@@ -5974,11 +5974,11 @@
     "posthog_lint": 5.241630249,
     "redis_build": 24.091006789000005,
     "docker_build": 160.551803588,
+    "docker_cached": 47.260290649,
     "queue": 8.0,
     "apt_install": 7.916474315000002,
     "cache_restore": 8.461613893508911,
     "cache_save": 3.9146006107330322,
-    "docker_cached": 47.260290649,
     "cpu_single": 5596.56,
     "cpu_multi": 27778.21,
     "memory": 68745.77,
@@ -6018,6 +6018,10 @@
      159.78259523399998,
      161.124900617
     ],
+    "docker_cached": [
+     42.953446588000006,
+     56.45905058400001
+    ],
     "queue": [
      8.0,
      9.0
@@ -6033,10 +6037,6 @@
     "cache_save": [
      3.2224814891815186,
      4.537301301956177
-    ],
-    "docker_cached": [
-     42.953446588000006,
-     56.45905058400001
     ],
     "cpu_single": [
      5591.03,
@@ -6109,11 +6109,11 @@
     "posthog_lint": 4.753186502000062,
     "redis_build": 22.883395148000005,
     "docker_build": 118.71713977699994,
+    "docker_cached": 38.715930189000005,
     "queue": 11.0,
     "apt_install": 3.053082132,
     "cache_restore": 1.8355293273925781,
     "cache_save": 2.148688793182373,
-    "docker_cached": 38.715930189000005,
     "cpu_single": 6739.78,
     "cpu_multi": 26528.35,
     "memory": 17299.93,
@@ -6153,6 +6153,10 @@
      113.08660553699997,
      131.117579408
     ],
+    "docker_cached": [
+     32.74490411599999,
+     40.02817314399999
+    ],
     "queue": [
      11.0,
      16.0
@@ -6168,10 +6172,6 @@
     "cache_save": [
      2.009415626525879,
      2.59307861328125
-    ],
-    "docker_cached": [
-     32.74490411599999,
-     40.02817314399999
     ],
     "cpu_single": [
      6712.75,
@@ -6245,11 +6245,11 @@
     "posthog_lint": 8.790417663999989,
     "redis_build": 38.427464931,
     "docker_build": 136.38803474899998,
+    "docker_cached": 32.914509986,
     "queue": 17.0,
     "apt_install": 8.583626322999997,
     "cache_restore": 13.17455530166626,
     "cache_save": 10.792723178863525,
-    "docker_cached": 32.914509986,
     "cpu_single": 5873.22,
     "cpu_multi": 12379.24,
     "memory": 16833.3,
@@ -6289,6 +6289,10 @@
      132.02100633100002,
      147.13934677600002
     ],
+    "docker_cached": [
+     30.76003025,
+     36.634845092999996
+    ],
     "queue": [
      16.0,
      18.0
@@ -6304,10 +6308,6 @@
     "cache_save": [
      8.417342185974121,
      12.102150917053223
-    ],
-    "docker_cached": [
-     30.76003025,
-     36.634845092999996
     ],
     "cpu_single": [
      5787.15,
@@ -6380,11 +6380,11 @@
     "posthog_lint": 7.702443427000048,
     "redis_build": 34.363052737000004,
     "docker_build": 142.107165194,
+    "docker_cached": 48.859977031,
     "queue": 9.0,
     "apt_install": 7.663314909,
     "cache_restore": 6.282391309738159,
     "cache_save": 5.089071273803711,
-    "docker_cached": 48.859977031,
     "cpu_single": 6239.02,
     "cpu_multi": 12906.95,
     "memory": 16675.53,
@@ -6424,6 +6424,10 @@
      131.46230168399998,
      152.034720878
     ],
+    "docker_cached": [
+     39.19302614600001,
+     51.134396376
+    ],
     "queue": [
      8.0,
      9.0
@@ -6439,10 +6443,6 @@
     "cache_save": [
      4.216282606124878,
      7.61490797996521
-    ],
-    "docker_cached": [
-     39.19302614600001,
-     51.134396376
     ],
     "cpu_single": [
      5821.29,
@@ -6515,11 +6515,11 @@
     "posthog_lint": 7.200540418000003,
     "redis_build": 34.25045435000001,
     "docker_build": 158.035558526,
+    "docker_cached": 39.001347472999996,
     "queue": 8.0,
     "apt_install": 5.950857701,
     "cache_restore": 5.0216639041900635,
     "cache_save": 4.28469705581665,
-    "docker_cached": 39.001347472999996,
     "cpu_single": 6498.39,
     "cpu_multi": 13162.88,
     "memory": 19367.94,
@@ -6559,6 +6559,10 @@
      128.698425403,
      169.003029282
     ],
+    "docker_cached": [
+     38.135626921000004,
+     55.132931368
+    ],
     "queue": [
      8.0,
      9.0
@@ -6574,10 +6578,6 @@
     "cache_save": [
      3.9228098392486572,
      4.287476062774658
-    ],
-    "docker_cached": [
-     38.135626921000004,
-     55.132931368
     ],
     "cpu_single": [
      6270.29,
