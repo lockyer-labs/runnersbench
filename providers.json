@@ -304,7 +304,7 @@
       "billing": {"increment_seconds": 60},
       "pricing_caveat": "Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate.",
       "enabled": true,
-      "notes": "Bitrise Build Hub, with macOS 26; the label is the pool's name. The pool ran on an M5 Pro (9 vCPU, 27 GB), but the price is the smallest Mac's, the M4 Large (5 vCPU, 14 GB); Bitrise doesn't list an M5 Pro rate. Billing increment not stated; assumed per minute.",
+      "notes": "Bitrise Build Hub, with macOS 26; the label is the pool's name. The pool ran on an M5 Pro (9 vCPU, 27 GB), but the price is the smallest Mac's, the M6 Large (6 vCPU, 14 GB); Bitrise doesn't list an M5 Pro rate. Billing increment not stated; assumed per minute.",
       "pricing_source": "https://bitrise.io/pricing"
     },
     {
@@ -337,9 +337,8 @@
       "arch": "x64",
       "price_per_minute": 0.006,
       "billing": {"increment_seconds": 1},
-      "docker": false,
       "enabled": true,
-      "notes": "runloft.dev. No Docker daemon. Ubuntu 24.04, 4 vCPU, 16 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
+      "notes": "runloft.dev. Ubuntu 24.04, 4 vCPU, 12 GB, a fresh microVM per job. arm64 and macOS are enabled per account on request.",
       "pricing_source": "https://runloft.dev/docs/machine-types/"
     },
     {
@@ -372,7 +371,7 @@
       "arch": "x64",
       "price_per_minute": 0.005,
       "billing": {"increment_seconds": 60},
-      "pricing_caveat": "Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and extra seats are $5 a month each.",
+      "pricing_caveat": "Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and one seat; more seats need Launch, $19 a month.",
       "enabled": true,
       "notes": "latchkey.dev. Ubuntu 24.04, 4 vCPU, 16 GB, 100 GB disk, a fresh VM per job on AWS m6a-class hardware. Its GitHub App asks for write access to code, workflows and pull requests, for its self-healing.",
       "pricing_source": "https://latchkey.dev/pricing"
@@ -407,10 +406,10 @@
       "arch": "arm64",
       "os": "macos",
       "price_per_minute": 0.04,
-      "billing": {"increment_seconds": 1},
+      "billing": {"increment_seconds": 60},
       "pricing_caveat": "macOS jobs need a paid plan; Pro is $20 a month and includes $20 of usage.",
       "enabled": true,
-      "notes": "6 vCPU, 8 GiB, a fresh macOS VM per job. Instabox's smallest macOS size. Billed per second.",
+      "notes": "6 vCPU, 8 GiB, a fresh macOS VM per job. Instabox's smallest macOS size. Billed per minute, each job rounded up to a whole minute.",
       "pricing_source": "https://instabox.sh/docs/use-cases/ci"
     },
     {
@@ -597,7 +596,7 @@
       "name": "Buildkite",
       "label": "buildkite-linux-arm64-4x16",
       "arch": "arm64",
-      "price_per_minute": null,
+      "price_per_minute": 0.016,
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "4 vCPU hosted agents need the Pro plan, $30 per active user a month.",
       "enabled": false,
@@ -630,7 +629,7 @@
       "price_per_minute": 0.08,
       "billing": {"increment_seconds": 1},
       "enabled": true,
-      "notes": "M4 Pro. $0.020 per vCPU-minute.",
+      "notes": "Half a Mac: M5 Pro, 9 vCPU, 19 GB. Luxor runs -small as its Half size, a flat $0.08 a minute.",
       "pricing_source": "https://luxor.ai/docs/pricing"
     },
     {
@@ -655,7 +654,7 @@
       "billing": {"increment_seconds": 1},
       "pricing_caveat": "Needs a plan: Developer is $20 a month with 2,000 minutes included.",
       "enabled": true,
-      "notes": "M4 host with 10 cores; the job gets 9.",
+      "notes": "On M4 hosts the job gets 8 CPUs and 20 GB.",
       "pricing_source": "https://depot.dev/docs/github-actions/runner-types"
     },
     {
