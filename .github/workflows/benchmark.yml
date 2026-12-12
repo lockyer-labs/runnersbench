@@ -397,8 +397,11 @@ jobs:
             gh cache list --repo "$GITHUB_REPOSITORY" --key "$prefix" --limit 1000 --json id --jq '.[].id' |
               xargs -r -n1 gh cache delete --repo "$GITHUB_REPOSITORY"
           done
+      # On main, the latest commit rather than the run's: providers.json or site changes pushed while the
+      # benchmarks ran would otherwise be undone when this run publishes.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
           fetch-depth: 0
       - uses: jdx/mise-action@v5
       - uses: actions/download-artifact@v8
