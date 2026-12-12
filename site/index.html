@@ -97,7 +97,7 @@
     <section id="s-value">
       <h2>Price and speed</h2>
       <div class="table-tools chart-tools">
-        <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and type check, and Zod's tests, back to back; Macs skip the type check), against what that job costs.</p>
+        <p class="note">How long each runner takes for the CI total (a CI job of a Redis build, PostHog's lint and type check and Zod's tests, then a cold and a cached Plausible Docker build as two more jobs; Macs skip the type check and Docker), against what those jobs cost.</p>
         <span class="heat-controls"><label class="toggle"><input type="checkbox" id="log-toggle"> Log scale</label></span>
       </div>
       <div id="scatter" class="scatter"></div>

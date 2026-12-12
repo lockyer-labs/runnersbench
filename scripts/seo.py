@@ -49,13 +49,13 @@ def questions(data):
         order = ranked(runners, "ci_job")
         if order:
             runner_up = join(f"{r['provider_name']} ({r['medians']['ci_job']:.0f} s)" for r in order[1:3]) if order[1:] else ""
-            fastest.append(f"On {label}, {order[0]['provider_name']} ran the CI job fastest, in "
+            fastest.append(f"On {label}, {order[0]['provider_name']} had the fastest CI total, "
                            f"{order[0]['medians']['ci_job']:.0f} s" + (f", ahead of {runner_up}." if runner_up else "."))
         order = ranked(runners, "ci_cost")
         plain = [r for r in order if not r.get("pricing_caveat")]
         if plain:
             cheapest.append(f"On {label}, {plain[0]['provider_name']} was the cheapest pay-as-you-go runner at "
-                            f"${plain[0]['medians']['ci_cost']:.4f} per CI job, against "
+                            f"${plain[0]['medians']['ci_cost']:.4f} for the CI total, against "
                             f"${order[-1]['medians']['ci_cost']:.4f} for {order[-1]['provider_name']}.")
             if order[0] is not plain[0]:
                 cheapest.append(f"{order[0]['provider_name']}'s compute cost was lower, at "
@@ -66,7 +66,7 @@ def questions(data):
 
     qa = [
         ("Which GitHub Actions runner is the fastest?",
-         " ".join(fastest) + " The CI job is a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back; Macs skip the type check, which needs more memory than the smallest Macs have. Times are the median of three runs."),
+         " ".join(fastest) + " The CI total is a CI job (a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back) plus a cold and a cached Plausible Docker build; Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Times are the median of three runs."),
         ("Which GitHub Actions runner is the cheapest?",
          " ".join(cheapest) + " Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest."),
         ("Which runner providers are compared?", " ".join(covered)
@@ -102,14 +102,14 @@ def questions(data):
         against.append(text)
     if against:
         qa.append(("Which runners are faster than GitHub's own runners?",
-                   " ".join(against) + " Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform."))
+                   " ".join(against) + " Each figure is how many times faster the runner ran the CI total than GitHub's runner on the same platform."))
 
     x64 = next((r for r in platforms.get("Linux x64", []) if r["provider"] == "github"), None)
     arm = next((r for r in platforms.get("Linux arm64", []) if r["provider"] == "github"), None)
     if x64 and arm and x64["medians"]["ci_job"] and arm["medians"]["ci_job"]:
         t_x, t_a = x64["medians"]["ci_job"], arm["medians"]["ci_job"]
-        verdict = (f"Yes: ubuntu-24.04-arm ran the CI job in {t_a:.0f} s against {t_x:.0f} s on ubuntu-24.04, {ratio(t_x / t_a)} as fast." if t_a < t_x
-                   else f"No: ubuntu-24.04-arm ran the CI job in {t_a:.0f} s against {t_x:.0f} s on ubuntu-24.04.")
+        verdict = (f"Yes: ubuntu-24.04-arm ran the CI total in {t_a:.0f} s against {t_x:.0f} s on ubuntu-24.04, {ratio(t_x / t_a)} as fast." if t_a < t_x
+                   else f"No: ubuntu-24.04-arm ran the CI total in {t_a:.0f} s against {t_x:.0f} s on ubuntu-24.04.")
         detail = " ".join(f"{m}: {arm['medians'][k]:.1f} s on arm64, {x64['medians'][k]:.1f} s on x64."
                           for k, m in [("zod_test", "Zod's tests"), ("posthog_lint", "PostHog's lint"), ("redis_build", "The Redis build")]
                           if arm["medians"].get(k) and x64["medians"].get(k))
@@ -121,10 +121,10 @@ def questions(data):
     if fast and cheap:
         github = next((r for r in macs if r["provider"] == "github"), None)
         speed = f"in {fast[0]['medians']['ci_job']:.0f} s"
-        price = f"${cheap[0]['medians']['ci_cost']:.4f} per CI job"
-        text = (f"{fast[0]['provider_name']} was both the fastest Mac, running the CI job {speed}, and the cheapest pay-as-you-go one, at {price}."
+        price = f"${cheap[0]['medians']['ci_cost']:.4f} for the CI total"
+        text = (f"{fast[0]['provider_name']} was both the fastest Mac, running the CI total {speed}, and the cheapest pay-as-you-go one, at {price}."
                 if fast[0] is cheap[0] else
-                f"{fast[0]['provider_name']} ran the CI job fastest on macOS, {speed}, and {cheap[0]['provider_name']} was the cheapest pay-as-you-go Mac at {price}.")
+                f"{fast[0]['provider_name']} had the fastest CI total on macOS, {speed}, and {cheap[0]['provider_name']} was the cheapest pay-as-you-go Mac at {price}.")
         if github and github["medians"]["ci_job"]:
             text += (f" GitHub's macos-26 took {github['medians']['ci_job']:.0f} s and ${github['medians']['ci_cost']:.4f}.")
         qa.append(("What is the fastest and cheapest macOS runner for GitHub Actions?",
@@ -175,7 +175,7 @@ def value(r, metric):
 
 
 def result_rows(data, runners):
-    """Header and one row per runner, fastest CI job first."""
+    """Header and one row per runner, fastest CI total first."""
     metrics = [m for m in data["metrics"] if m["group"] not in SKIP_GROUPS]
     order = sorted(runners, key=lambda r: (r["medians"].get("ci_job") is None, r["medians"].get("ci_job") or 0))
     header = ["Provider", "Runner label", "$ per minute", "Billing"] + [m["label"] for m in metrics]
@@ -190,7 +190,7 @@ def caveats(runners):
 
 def results_html(data):
     parts = ['<div id="static-results" class="static-results">',
-             "        <p>Median of three runs per runner, fastest CI job first. Times are in seconds; lower is better except download speed.</p>"]
+             "        <p>Median of three runs per runner, fastest CI total first. Times are in seconds; lower is better except download speed.</p>"]
     for label, runners in by_platform(data):
         header, rows = result_rows(data, runners)
         parts.append(f"        <h3>{escape(label)}</h3>")
@@ -211,8 +211,8 @@ def llms_txt(data, names, qa):
            f"> Independent, open-source benchmarks of {len(names)} GitHub Actions runner providers ({join(names)}), "
            "run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. "
            f"Results are refreshed weekly; these were updated on {updated}.", "",
-           "The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), "
-           "and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic "
+           "The headline workload is the CI total: a CI job of a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), "
+           "and Zod's Vitest suite run back to back, plus a cold and a cached Plausible Docker build as two more jobs. Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Its cost uses each provider's list price and billing rounding. Synthetic "
            "sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
     for label, runners in by_platform(data):
         header, rows = result_rows(data, runners)
@@ -237,7 +237,7 @@ def jsonld(data, names, qa):
         {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "runnersbench",
          "description": "Benchmarks of GitHub Actions runner providers."},
         {"@type": "Dataset", "@id": URL + "#dataset", "url": URL, "name": "GitHub Actions runner benchmarks",
-         "description": f"CPU, memory, disk, network, queue time, CI job time and cost for GitHub Actions runners from {join(names)}, "
+         "description": f"CPU, memory, disk, network, queue time, CI total time and cost for GitHub Actions runners from {join(names)}, "
                         "on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs.",
          "creator": {"@type": "Person", "name": "Daniel Lockyer", "url": "https://x.com/daniellockyer"},
          "dateModified": data["generated_at"], "isAccessibleForFree": True, "sameAs": REPO,
