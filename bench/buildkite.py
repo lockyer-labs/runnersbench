@@ -111,7 +111,7 @@ def main():
     if docker_wanted:
         cached = next((j for j in build["jobs"] if j.get("step_key") == "docker-cached"), None)
         docker = cached and cached.get("state") == "passed" and artifact(pipeline, build, cached, "docker.json")
-        if not docker:
+        if not docker or docker.get("error"):
             print_logs(j for j in build["jobs"] if j.get("step_key") in ("docker-cold", "docker-cached"))
         result.setdefault("benchmarks", {})["docker"] = docker or {"error": "docker jobs didn't finish"}
     result["timing"] = {
