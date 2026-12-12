@@ -7,8 +7,8 @@ const PLATFORMS = [
 ];
 
 const HEADLINES = [
-  ["ci_job", "Fastest CI total"],
-  ["ci_cost", "Cheapest CI total"],
+  ["ci_job", "Fastest CI job"],
+  ["ci_cost", "Cheapest CI job"],
   ["docker_build", "Fastest Docker build"],
   ["queue", "Shortest queue"],
 ];
@@ -234,12 +234,12 @@ function renderTables(data) {
   benchmarks.append(
     el("thead", {},
       el("tr", { className: "groups" },
-        el("th", { className: "corner", rowSpan: 2 }, el("button", { className: "sort", type: "button", title: "Sort by CI total, fastest first", textContent: "Runner" })),
+        el("th", { className: "corner", rowSpan: 2 }, el("button", { className: "sort", type: "button", title: "Sort by CI job, fastest first", textContent: "Runner" })),
         ...groups.map((g) => el("th", { className: `group${hw(g.metrics[0])}`, colSpan: g.metrics.length, scope: "colgroup", textContent: g.metrics[0].group }))),
       el("tr", {}, ...metrics.map((m) => {
         const th = el("th", { className: `metric${hw(m)}`, scope: "col" },
           el("button", { className: "sort", type: "button", title: `Sort runners by ${m.label}` },
-            m.label.replace(/^\$ per (.*)/, "Cost per $1").replace(/^\$ for (.*)/, "Cost of $1").replace(/ \([^)]+\)$/, "")),
+            m.label.replace(/^\$ per (.*)/, "Cost per $1").replace(/ \([^)]+\)$/, "")),
           el("span", { className: "metric-unit" }, m.label.startsWith("$") ? "cents" : unit(m).trim().replace(/^s$/, "seconds"), hint(m)),
           el("span", { className: "sort-order" }));
         th.dataset.row = m.key;
@@ -638,7 +638,7 @@ function drawScatter() {
     sy = (c) => pad.top + ((hi - c) / hi) * plotH;
   }
 
-  const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "CI total time against its cost for each runner" });
+  const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "CI job time against cost per job for each runner" });
   const grid = svg("g", { class: "axis" });
   for (const v of xTicks) {
     grid.append(svg("line", { x1: sx(v), x2: sx(v), y1: pad.top, y2: pad.top + plotH }),
@@ -648,8 +648,8 @@ function drawScatter() {
     grid.append(svg("line", { x1: pad.left, x2: pad.left + plotW, y1: sy(c), y2: sy(c) }),
       svg("text", { x: pad.left - 8, y: sy(c) + 4, "text-anchor": "end" }, `${c}¢`));
   }
-  grid.append(svg("text", { class: "title", x: pad.left + plotW / 2, y: height - 10, "text-anchor": "middle" }, "CI total (s) · further left is faster"),
-    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost of CI total · lower is cheaper"));
+  grid.append(svg("text", { class: "title", x: pad.left + plotW / 2, y: height - 10, "text-anchor": "middle" }, "CI job (s) · further left is faster"),
+    svg("text", { class: "title", x: pad.left - 8, y: 16 }, "Cost per CI job · lower is cheaper"));
   chart.append(grid);
   if (front.length > 1) {
     chart.append(svg("polyline", { class: "frontier", points: front.map((r) => `${sx(r.medians.ci_job)},${sy(r.medians.ci_cost * 100)}`).join(" ") }));
@@ -693,7 +693,7 @@ function drawScatter() {
         leader = svg("line", { class: "leader", x1: x + ((ax - x) / d) * 7, y1: y + ((ay - y) / d) * 7, x2: ax, y2: ay });
       }
     }
-    const tip = members.map((r) => `${r.provider_name} · ${r.label}\n${fmt(r.medians.ci_job, { label: "" })} s · ${compact(r.medians.ci_cost, cost)}${eligible(r, cost) ? "" : " + fees"}`).join("\n\n");
+    const tip = members.map((r) => `${r.provider_name} · ${r.label}\n${fmt(r.medians.ci_job, { label: "" })} s · ${compact(r.medians.ci_cost, cost)} per job${eligible(r, cost) ? "" : " + fees"}`).join("\n\n");
     chart.append(svg("g", { class: onFront ? "pt front" : "pt" },
       svg("title", {}, tip),
       leader,
@@ -706,7 +706,7 @@ function drawScatter() {
   if (front.length) notes.push(`The dashed line joins the runners that nothing beats on both speed and cost: ${front.map((r) => r.provider_name).join(", ")}.`);
   if (points.some((r) => !eligible(r, cost))) notes.push("Hollow dots leave out plan or other fees.");
   if (chart.querySelector(".spare")) notes.push("Where dots crowd together, hover or tap one to see its name.");
-  if (unpriced.length) notes.push(`Not shown, missing a price or a result: ${unpriced.map((r) => r.provider_name).join(", ")}.`);
+  if (unpriced.length) notes.push(`Not shown, no price: ${unpriced.map((r) => r.provider_name).join(", ")}.`);
   node.append(el("p", { className: "caption scatter-notes", textContent: notes.join(" ") }));
 }
 
@@ -735,7 +735,7 @@ function saveCompare() {
   history.replaceState(null, "", url);
 }
 
-// GitHub against the fastest CI total, or the two fastest when there's no GitHub runner.
+// GitHub against the fastest CI job, or the two fastest when there's no GitHub runner.
 function defaultCompare(runners, metrics) {
   const order = ranked(runners, metrics.find((m) => m.key === "ci_job"));
   const first = runners.find((r) => r.provider === "github") ?? order[1];
@@ -797,7 +797,7 @@ function renderCompare(data) {
       const values = picked.map((r) => (eligible(r, m) ? r.medians[m.key] : null)).filter((v) => v !== null);
       const top = values.length > 1 ? (m.higher_is_better ? Math.max(...values) : Math.min(...values)) : null;
       return [
-        el("td", {}, m.label.replace(/^\$ per (.*)/, "Cost per $1").replace(/^\$ for (.*)/, "Cost of $1"), hint(m)),
+        el("td", {}, m.label.replace(/^\$ per (.*)/, "Cost per $1"), hint(m)),
         ...picked.map((r) => {
           const value = r.medians[m.key];
           const ratio = r === base ? null : relative(value, base.medians[m.key], m);
