@@ -54,7 +54,7 @@
     "name": "Daniel Lockyer",
     "url": "https://x.com/daniellockyer"
    },
-   "dateModified": "2026-12-12T09:12:46.436712+00:00",
+   "dateModified": "2026-12-12T10:53:33.380273+00:00",
    "isAccessibleForFree": true,
    "sameAs": "https://github.com/lockyer-labs/runnersbench",
    "keywords": [
@@ -237,8 +237,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1797066766">
-  <script src="app.js?v=1797066766" defer></script>
+  <link rel="stylesheet" href="style.css?v=1797072813">
+  <script src="app.js?v=1797072813" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -317,7 +317,10 @@
     </section>
     <section id="s-value">
       <h2>Price and speed</h2>
-      <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and type check, and Zod's tests, back to back; Macs skip the type check), against what that job costs.</p>
+      <div class="table-tools chart-tools">
+        <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and type check, and Zod's tests, back to back; Macs skip the type check), against what that job costs.</p>
+        <span class="heat-controls"><label class="toggle"><input type="checkbox" id="log-toggle"> Log scale</label></span>
+      </div>
       <div id="scatter" class="scatter"></div>
     </section>
     <section id="s-leaderboards">

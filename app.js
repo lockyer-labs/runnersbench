@@ -570,6 +570,18 @@ function niceStep(span, count) {
   return [1, 2, 5, 10].map((f) => f * power).find((step) => step >= raw);
 }
 
+// Gridlines at round numbers between lo and hi, denser when the range spans less than a few powers of ten.
+function logTicks(lo, hi, count) {
+  for (const factors of [[1], [1, 2, 5], [1, 1.5, 2, 3, 5, 7], [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9]]) {
+    const ticks = [];
+    for (let p = 10 ** Math.floor(Math.log10(lo)); p <= hi; p *= 10) {
+      for (const f of factors) if (f * p >= lo && f * p <= hi) ticks.push(Number((f * p).toPrecision(3)));
+    }
+    if (ticks.length >= count) return ticks;
+  }
+  return [Number(lo.toPrecision(2)), Number(hi.toPrecision(2))];
+}
+
 let measurer;
 function textWidth(text, font) {
   measurer ??= document.createElement("canvas").getContext("2d");
@@ -578,6 +590,8 @@ function textWidth(text, font) {
 }
 
 let scatterView = null;
+// On unless the visitor turned it off, which stores "".
+let scatterLog = localStorage.getItem("scatter-log") !== "";
 
 function renderScatter(view) {
   scatterView = view;
@@ -602,19 +616,31 @@ function drawScatter() {
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const secs = points.map((r) => r.medians.ci_job);
-  const step = niceStep(Math.max(...secs) - Math.min(...secs), width < 600 ? 4 : 7);
-  const x0 = Math.floor(Math.min(...secs) / step) * step;
-  const x1 = Math.max(Math.ceil(Math.max(...secs) / step) * step, x0 + step);
   const cents = points.map((r) => r.medians.ci_cost * 100);
-  const yStep = niceStep(Math.max(...cents), 5);
-  const yTicks = Array.from({ length: Math.ceil(Math.max(...cents) / yStep) + 1 }, (_, i) => Number((i * yStep).toPrecision(3)));
-  const hi = yTicks.at(-1);
-  const sx = (v) => pad.left + ((v - x0) / (x1 - x0)) * plotW;
-  const sy = (c) => pad.top + ((hi - c) / hi) * plotH;
+  let xTicks, sx, sy, yTicks;
+  if (scatterLog) {
+    // A little room past the outermost dots, so they don't sit on the frame.
+    const [x0, x1] = [Math.min(...secs) / 1.08, Math.max(...secs) * 1.08];
+    const [y0, y1] = [Math.min(...cents) / 1.25, Math.max(...cents) * 1.25];
+    xTicks = logTicks(x0, x1, width < 600 ? 3 : 4);
+    yTicks = logTicks(y0, y1, 4);
+    sx = (v) => pad.left + (Math.log(v / x0) / Math.log(x1 / x0)) * plotW;
+    sy = (c) => pad.top + (Math.log(y1 / c) / Math.log(y1 / y0)) * plotH;
+  } else {
+    const step = niceStep(Math.max(...secs) - Math.min(...secs), width < 600 ? 4 : 7);
+    const x0 = Math.floor(Math.min(...secs) / step) * step;
+    const x1 = Math.max(Math.ceil(Math.max(...secs) / step) * step, x0 + step);
+    xTicks = Array.from({ length: Math.round((x1 - x0) / step) + 1 }, (_, i) => Number((x0 + i * step).toPrecision(6)));
+    const yStep = niceStep(Math.max(...cents), 5);
+    yTicks = Array.from({ length: Math.ceil(Math.max(...cents) / yStep) + 1 }, (_, i) => Number((i * yStep).toPrecision(3)));
+    const hi = yTicks.at(-1);
+    sx = (v) => pad.left + ((v - x0) / (x1 - x0)) * plotW;
+    sy = (c) => pad.top + ((hi - c) / hi) * plotH;
+  }
 
   const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "CI job time against cost per job for each runner" });
   const grid = svg("g", { class: "axis" });
-  for (let v = x0; v <= x1 + step / 1000; v += step) {
+  for (const v of xTicks) {
     grid.append(svg("line", { x1: sx(v), x2: sx(v), y1: pad.top, y2: pad.top + plotH }),
       svg("text", { x: sx(v), y: pad.top + plotH + 18, "text-anchor": "middle" }, `${Math.round(v * 10) / 10}`));
   }
@@ -676,12 +702,22 @@ function drawScatter() {
   }
   node.append(chart);
 
-  const notes = ["Bottom left is best."];
+  const notes = [scatterLog ? "Bottom left is best. Both axes are logarithmic, so equal distances are equal ratios." : "Bottom left is best."];
   if (front.length) notes.push(`The dashed line joins the runners that nothing beats on both speed and cost: ${front.map((r) => r.provider_name).join(", ")}.`);
   if (points.some((r) => !eligible(r, cost))) notes.push("Hollow dots leave out plan or other fees.");
   if (chart.querySelector(".spare")) notes.push("Where dots crowd together, hover or tap one to see its name.");
   if (unpriced.length) notes.push(`Not shown, no price: ${unpriced.map((r) => r.provider_name).join(", ")}.`);
   node.append(el("p", { className: "caption scatter-notes", textContent: notes.join(" ") }));
+}
+
+function enableScatterLog() {
+  const toggle = document.getElementById("log-toggle");
+  toggle.checked = scatterLog;
+  toggle.addEventListener("change", () => {
+    scatterLog = toggle.checked;
+    localStorage.setItem("scatter-log", scatterLog ? "1" : "");
+    if (scatterView) drawScatter();
+  });
 }
 
 function enableScatterResize() {
@@ -993,6 +1029,7 @@ async function main() {
   enableHeatMap(document.getElementById("benchmarks"));
   enableHardware(document.getElementById("benchmarks"));
   const applyVs = enableVsGithub(document.getElementById("benchmarks"));
+  enableScatterLog();
   enableScatterResize();
   document.querySelectorAll(".scroll").forEach(showOverflow);
   renderTabs(data, (platform) =>
