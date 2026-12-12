@@ -5,6 +5,7 @@ Usage: scripts/readme.py <data.json> <README.md>
 """
 
 import json
+import re
 import sys
 
 START, END = "<!-- providers:start -->", "<!-- providers:end -->"
@@ -23,7 +24,7 @@ def compliance(entry):
 def table(data):
     names, platforms = {}, {}
     for r in data["runners"]:
-        names[r["provider"]] = r["provider_name"]
+        names[r["provider"]] = re.sub(r" \(.*\)$", "", r["provider_name"])
         platforms.setdefault(r["provider"], set()).add(r["platform"])
     rows = ["| | Provider | " + " | ".join(label for _, label in PLATFORMS) + " | Compliance |",
             "|---|---|" + ":-:|" * len(PLATFORMS) + "---|"]

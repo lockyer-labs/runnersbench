@@ -28,7 +28,7 @@ on:
         default: ""
   schedule:
     - cron: "17 6 * * 1"
-    # Re-runs Celesto and Checklane every day; the setup step below picks it out by this exact cron string.
+    # Re-runs Celesto, Checklane and Groundbox every day; the setup step below picks it out by this exact cron string.
     - cron: "41 5 * * *"
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/checkout@v7
       - id: matrix
         env:
-          PROVIDERS: ${{ github.event.schedule == '41 5 * * *' && 'celesto,checklane' || inputs.providers }}
+          PROVIDERS: ${{ github.event.schedule == '41 5 * * *' && 'celesto,checklane,groundbox' || inputs.providers }}
           PLATFORMS: ${{ inputs.platforms }}
           REPETITIONS: ${{ inputs.repetitions || '3' }}
           FORCE: ${{ github.event.schedule == '41 5 * * *' || inputs.force }}
@@ -400,8 +400,11 @@ jobs:
             gh cache list --repo "$GITHUB_REPOSITORY" --key "$prefix" --limit 1000 --json id --jq '.[].id' |
               xargs -r -n1 gh cache delete --repo "$GITHUB_REPOSITORY"
           done
+      # On main, the latest commit rather than the run's: providers.json or site changes pushed while the
+      # benchmarks ran would otherwise be undone when this run publishes.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
           fetch-depth: 0
       - uses: jdx/mise-action@v5
       - uses: actions/download-artifact@v8

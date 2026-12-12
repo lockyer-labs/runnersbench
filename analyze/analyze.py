@@ -152,11 +152,25 @@ def docker_seconds(key):
     return extract
 
 
-def cost_per_job(r):
-    price, seconds = get(r, "spec", "price_per_minute"), ci_job_seconds(r)
-    if price is None or seconds is None:
+# The CI job, then the cold and cached Docker builds, each its own job. Macs have no Docker, so theirs is the CI
+# job alone. A Linux runner missing a Docker build gets no total rather than one that looks faster.
+def ci_total_jobs(r):
+    jobs = [ci_job_seconds(r)]
+    if get(r, "spec", "os") != "macos":
+        jobs += [docker_seconds("build_seconds")(r), docker_seconds("cached_seconds")(r)]
+    return None if None in jobs else jobs
+
+
+def ci_total_seconds(r):
+    jobs = ci_total_jobs(r)
+    return None if jobs is None else sum(jobs)
+
+
+def ci_total_cost(r):
+    price, jobs = get(r, "spec", "price_per_minute"), ci_total_jobs(r)
+    if price is None or jobs is None:
         return None
-    return price * billed_seconds(seconds, get(r, "spec", "billing") or {}) / 60
+    return price * sum(billed_seconds(s, get(r, "spec", "billing") or {}) for s in jobs) / 60
 
 
 # Assigned to providers in alphabetical order; the site and README both read them from data.json.
@@ -164,7 +178,7 @@ def cost_per_job(r):
 COLORS = {
     "archil": "#66a80f", "avrea": "#4269d0", "beam": "#228be6", "blaze": "#c92a2a", "bitrise": "#492f5c", "blacksmith": "#efb118", "boat": "#ff725c", "buildkite": "#6cc5b0", "celesto": "#3ca951",
     "checklane": "#ff8ab7", "circleci": "#343a40", "depot": "#a463f2", "fasterci": "#0b7285", "flamewill": "#97bbf5", "github": "#9c6b4e", "groundbox": "#9498a0", "heaven": "#f08c00",
-    "homemade": "#a9c934", "incredibuild": "#ae3ec9", "instabox": "#2e9fd8", "jog": "#1c32ff", "latchkey": "#cc33aa", "luxor": "#2f4b7c", "monkci": "#5f3dc4", "namespace": "#d6336c", "ravion": "#fe6104", "runcloud": "#087f5b", "runjob": "#c2255c", "runloft": "#e8590c", "starsling": "#8f2d56", "tuist": "#b197fc", "ubicloud": "#8c8c1a", "warpbuild": "#00a3a3",
+    "homemade": "#a9c934", "incredibuild": "#ae3ec9", "instabox": "#2e9fd8", "jog": "#1c32ff", "latchkey": "#cc33aa", "luxor": "#2f4b7c", "monkci": "#5f3dc4", "namespace": "#d6336c", "ravion": "#fe6104", "runcloud": "#087f5b", "runjob": "#c2255c", "runloft": "#e8590c", "runson": "#20c997", "starsling": "#8f2d56", "tuist": "#b197fc", "ubicloud": "#8c8c1a", "warpbuild": "#00a3a3",
 }
 DEFAULT_COLOR = "#64748b"
 
@@ -192,8 +206,8 @@ def coordinates(network, location):
 # synthetic and a machine can be tuned for them, so they come last.
 METRIC_GROUPS = [
     ("Real-world workloads", [
-        ("ci_job", "CI job (s)", ci_job_seconds, False),
-        ("ci_cost", "$ per CI job", cost_per_job, False),
+        ("ci_job", "CI total (s)", ci_total_seconds, False),
+        ("ci_cost", "$ for CI total", ci_total_cost, False),
         ("zod_test", "Zod tests (s)", lambda r: get(r, "benchmarks", "zod_test", "seconds"), False),
         ("posthog_typecheck", "PostHog type check (s)", lambda r: get(r, "benchmarks", "posthog_typecheck", "seconds"), False),
         ("posthog_lint", "PostHog lint (s)", lambda r: get(r, "benchmarks", "posthog_lint", "seconds"), False),

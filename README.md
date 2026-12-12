@@ -26,7 +26,7 @@ spread.
 | | Provider | Linux x64 | Linux arm64 | macOS | Compliance |
 |---|---|:-:|:-:|:-:|---|
 | ![](https://img.shields.io/badge/-%20-66a80f?style=flat-square) | Archil | ✓ |  |  | [SOC 2 Type II](https://archil.com/) |
-| ![](https://img.shields.io/badge/-%20-4269d0?style=flat-square) | Avrea 8 GB | ✓ | ✓ | ✓ | [SOC 2 Type II · ISO 27001](https://avrea.com/trust-security) |
+| ![](https://img.shields.io/badge/-%20-4269d0?style=flat-square) | Avrea | ✓ | ✓ | ✓ | [SOC 2 Type II · ISO 27001](https://avrea.com/trust-security) |
 | ![](https://img.shields.io/badge/-%20-228be6?style=flat-square) | Beam | ✓ |  |  | [SOC 2 Type II](https://docs.beam.cloud/v2/security/security) |
 | ![](https://img.shields.io/badge/-%20-492f5c?style=flat-square) | Bitrise | ✓ |  | ✓ | [SOC 2 Type II](https://bitrise.io/security) |
 | ![](https://img.shields.io/badge/-%20-efb118?style=flat-square) | Blacksmith | ✓ | ✓ | ✓ | [SOC 2 Type II](https://www.blacksmith.sh/security) |
@@ -42,7 +42,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-f08c00?style=flat-square) | Heaven | ✓ |  |  | [SOC 2 in progress](https://heaven.dev/) |
 | ![](https://img.shields.io/badge/-%20-a9c934?style=flat-square) | Homemade | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-2e9fd8?style=flat-square) | Instabox | ✓ |  | ✓ | – |
-| ![](https://img.shields.io/badge/-%20-1c32ff?style=flat-square) | Jog Max | ✓ |  |  | – |
+| ![](https://img.shields.io/badge/-%20-1c32ff?style=flat-square) | Jog | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-cc33aa?style=flat-square) | Latchkey | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-2f4b7c?style=flat-square) | Luxor | ✓ |  | ✓ | [SOC 2 in progress](https://luxor.ai/company/security) |
 | ![](https://img.shields.io/badge/-%20-5f3dc4?style=flat-square) | Monk CI | ✓ |  |  | [SOC 2 Type I · ISO 27001](https://monkci.com/docs/faq) |
@@ -50,6 +50,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-087f5b?style=flat-square) | Run Cloud | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-c2255c?style=flat-square) | RunJob | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-e8590c?style=flat-square) | Runloft | ✓ |  |  | – |
+| ![](https://img.shields.io/badge/-%20-20c997?style=flat-square) | RunsOn | ✓ | ✓ |  | – |
 | ![](https://img.shields.io/badge/-%20-8f2d56?style=flat-square) | StarSling | ✓ |  |  | [SOC 2 in progress](https://docs.starsling.dev/security/compliance) |
 | ![](https://img.shields.io/badge/-%20-b197fc?style=flat-square) | Tuist | ✓ |  | ✓ | – |
 | ![](https://img.shields.io/badge/-%20-8c8c1a?style=flat-square) | Ubicloud | ✓ | ✓ |  | [SOC 2 Type II](https://www.ubicloud.com/docs/security/overview) |
@@ -75,7 +76,7 @@ each provider runs its smallest Apple Silicon machine on macOS 26.
 | **PostHog lint** | [PostHog](https://github.com/PostHog/posthog)'s CI lint at a fixed commit: `ruff check`, `ruff format --check` and `oxlint`, at the versions its lockfiles pin, on about 78,000 files. Downloading the source and tools isn't timed |
 | **PostHog type check** | `ty check` on the same PostHog commit, at the version its lockfile pins (Linux only: it needs about 7 GB, which swaps on the smallest Macs). PostHog's dependencies aren't installed, so third-party imports stay unresolved; the errors that causes are counted but don't fail the run |
 | **Zod tests** | [Zod](https://github.com/colinhacks/zod)'s `test` script at v4.6.7: Vitest runs about 8,300 tests and type-checks them with `tsc`, on Node 24 through [nub](https://github.com/nubjs/nub), the package manager Zod uses. Installing and building Zod isn't timed. A failing test fails the run |
-| **CI job** | The Redis build, PostHog lint, PostHog type check and Zod tests added together as one job (Macs skip the type check), and its cost at list price with each provider's billing rounding |
+| **CI total** | The Redis build, PostHog lint, PostHog type check and Zod tests as one job, plus the cold and cached Plausible Docker builds as two more jobs (Macs skip the type check and Docker), and their cost at list price with each provider's billing rounding applied to each job. Linux runners missing a Docker build get no total |
 
 Plus the system details each runner reports: CPU model, memory, disk,
 virtualization, kernel, location and network.
@@ -86,7 +87,7 @@ virtualization, kernel, location and network.
 setup ─▶ bench × runner × 3 ─▶ analyze ─▶ gh-pages
 ```
 
-[`benchmark.yml`](.github/workflows/benchmark.yml) runs weekly and on demand, and re-runs Celesto and Checklane every day.
+[`benchmark.yml`](.github/workflows/benchmark.yml) runs weekly and on demand, and re-runs Celesto, Checklane and Groundbox every day.
 **setup** builds a matrix from [`providers.json`](providers.json), skipping
 runners that already have a result at the current benchmark version.
 **bench** runs [`bench/run.py`](bench/run.py) on each runner. **analyze**

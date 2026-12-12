@@ -60,6 +60,14 @@ def artifact(pipeline, build, job, filename):
     return download(found["download_url"]) if found else None
 
 
+def print_logs(jobs):
+    for j in jobs:
+        print(f"::group::{j.get('name') or j.get('step_key')}: {j.get('state')}, exit status {j.get('exit_status')}")
+        if j.get("raw_log_url"):
+            print("\n".join(api(j["raw_log_url"], raw=True).splitlines()[-60:]))
+        print("::endgroup::", flush=True)
+
+
 def seconds_between(start, end):
     if not start or not end:
         return None
@@ -94,13 +102,7 @@ def main():
 
     job = next((j for j in build["jobs"] if j.get("step_key") == "bench"), None)
     if not job or job.get("state") != "passed":
-        for j in build["jobs"]:
-            if j.get("type") != "script":
-                continue
-            print(f"::group::{j.get('name') or j.get('step_key')}: {j.get('state')}, exit status {j.get('exit_status')}")
-            if j.get("raw_log_url"):
-                print("\n".join(api(j["raw_log_url"], raw=True).splitlines()[-60:]))
-            print("::endgroup::", flush=True)
+        print_logs(j for j in build["jobs"] if j.get("type") == "script")
         sys.exit(f"Benchmark job did not pass (build state {build['state']}): {build['web_url']}")
 
     result = artifact(pipeline, build, job, "result.json")
@@ -109,6 +111,8 @@ def main():
     if docker_wanted:
         cached = next((j for j in build["jobs"] if j.get("step_key") == "docker-cached"), None)
         docker = cached and cached.get("state") == "passed" and artifact(pipeline, build, cached, "docker.json")
+        if not docker or docker.get("error"):
+            print_logs(j for j in build["jobs"] if j.get("step_key") in ("docker-cold", "docker-cached"))
         result.setdefault("benchmarks", {})["docker"] = docker or {"error": "docker jobs didn't finish"}
     result["timing"] = {
         "queue_seconds": seconds_between(job.get("runnable_at"), job.get("started_at")),
