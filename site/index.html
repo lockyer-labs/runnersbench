@@ -96,7 +96,10 @@
     </section>
     <section id="s-value">
       <h2>Price and speed</h2>
-      <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and type check, and Zod's tests, back to back; Macs skip the type check), against what that job costs.</p>
+      <div class="table-tools chart-tools">
+        <p class="note">How long each runner takes to run a CI job (a Redis build, PostHog's lint and type check, and Zod's tests, back to back; Macs skip the type check), against what that job costs.</p>
+        <span class="heat-controls"><label class="toggle"><input type="checkbox" id="log-toggle"> Log scale</label></span>
+      </div>
       <div id="scatter" class="scatter"></div>
     </section>
     <section id="s-leaderboards">
