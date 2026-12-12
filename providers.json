@@ -23,6 +23,32 @@
   },
   "runners": [
     {
+      "arch": "arm64",
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-arm1-medium",
+      "price_per_minute": 0.007,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/",
+      "external": true
+    },
+    {
+      "arch": "x64",
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-general1-medium",
+      "price_per_minute": 0.01,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/",
+      "external": true
+    },
+    {
       "provider": "github",
       "name": "GitHub",
       "label": "ubuntu-24.04",
