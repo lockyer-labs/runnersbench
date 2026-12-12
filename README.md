@@ -50,6 +50,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-087f5b?style=flat-square) | Run Cloud | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-c2255c?style=flat-square) | RunJob | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-e8590c?style=flat-square) | Runloft | ✓ |  |  | – |
+| ![](https://img.shields.io/badge/-%20-20c997?style=flat-square) | RunsOn | ✓ | ✓ |  | – |
 | ![](https://img.shields.io/badge/-%20-8f2d56?style=flat-square) | StarSling | ✓ |  |  | [SOC 2 in progress](https://docs.starsling.dev/security/compliance) |
 | ![](https://img.shields.io/badge/-%20-b197fc?style=flat-square) | Tuist | ✓ |  | ✓ | – |
 | ![](https://img.shields.io/badge/-%20-8c8c1a?style=flat-square) | Ubicloud | ✓ | ✓ |  | [SOC 2 Type II](https://www.ubicloud.com/docs/security/overview) |
