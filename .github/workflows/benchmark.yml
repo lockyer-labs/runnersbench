@@ -27,8 +27,7 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: "17 6 * * 1"
-    # Re-runs Celesto, Checklane and Groundbox every day; the setup step below picks it out by this exact cron string.
+    # Re-runs every runner, so the History chart gets a point a day.
     - cron: "41 5 * * *"
 
 permissions:
@@ -55,10 +54,10 @@ jobs:
       - uses: actions/checkout@v7
       - id: matrix
         env:
-          PROVIDERS: ${{ github.event.schedule == '41 5 * * *' && 'celesto,checklane,groundbox' || inputs.providers }}
+          PROVIDERS: ${{ inputs.providers }}
           PLATFORMS: ${{ inputs.platforms }}
           REPETITIONS: ${{ inputs.repetitions || '3' }}
-          FORCE: ${{ github.event.schedule == '41 5 * * *' || inputs.force }}
+          FORCE: ${{ github.event_name == 'schedule' || inputs.force }}
           BENCHMARKS: ${{ inputs.benchmarks }}
         run: |
           version=$(cat bench/VERSION)
@@ -417,6 +416,11 @@ jobs:
           path: docker
       - name: Add the Docker builds to the results
         run: python bench/docker.py merge docker results
+      # Kept as measured for the History chart, before a partial run's samples are merged into the stored ones.
+      - name: Add queue times to this run's samples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python analyze/analyze.py --job-timing --json combined/run.json results >/dev/null
       - uses: actions/checkout@v7
         with:
           ref: gh-pages
@@ -441,7 +445,7 @@ jobs:
       - name: Publish to GitHub Pages
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
-          scripts/publish.sh combined/results.json pages
+          scripts/publish.sh combined/results.json combined/run.json pages
           cd pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
