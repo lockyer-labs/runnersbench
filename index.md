@@ -1,6 +1,6 @@
 # runnersbench
 
-> Independent, open-source benchmarks of 36 GitHub Actions runner providers (Archil, Avrea, Avrea (16 GB), Avrea (8 GB), Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Coreload (16 GB), Coreload (8 GB), Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog (Max), Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, RunsOn, StarSling, Tuist, Ubicloud, WarpBuild, WarpBuild (xfast) and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed daily; these were updated on 17 December 2026.
+> Independent, open-source benchmarks of 36 GitHub Actions runner providers (Archil, Avrea, Avrea (16 GB), Avrea (8 GB), Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Coreload (16 GB), Coreload (8 GB), Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog (Max), Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, RunsOn, StarSling, Tuist, Ubicloud, WarpBuild, WarpBuild (xfast) and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed daily; these were updated on 18 December 2026.
 
 The headline workload is the CI total: a CI job of a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), and Zod's Vitest suite run back to back, plus a cold and a cached Plausible Docker build as two more jobs. Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Its cost uses each provider's list price and billing rounding. Synthetic sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.
 
@@ -31,14 +31,14 @@ Compare runners on the same `platform` only. Rank by `ci_job` for speed and `ci_
 
 | Provider | Runner label | $ per minute | Billing | CI total (s) | $ for CI total | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | Plausible Docker build (s) | Plausible Docker build, cached (s) | Queue (s) | Package install (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Coreload (16 GB)](https://coreload.com/) | coreload-fast-4core-4thread-16gb | $0.0076 | per second | 198 | $0.0252 | 28.5 | 14.8 | 4.4 | 21.3 | 103 | 25.0 | 12.0 | 2.6 | 1.6 | 3.3 |
+| [Coreload (16 GB)](https://coreload.com/) | coreload-fast-4core-4thread-16gb | $0.004 | per second | 200 | $0.0135 | 28.6 | 14.8 | 4.4 | 21.3 | 104 | 25.1 | 8.0 | 2.6 | 1.5 | 3.3 |
 | [Avrea (16 GB)](https://avrea.com/) | avrea-ubuntu-24.04-4-vcpu | $0.008 | per second | 205 | $0.0276 | 31.1 | 15.8 | 4.8 | 22.7 | 107 | 23.1 | 12.0 | 3.3 | 2.3 | 4.2 |
 | [Avrea (8 GB)](https://avrea.com/) | avrea-ubuntu-24.04-4-vcpu-8gb | $0.006 | per second | 206 | $0.0208 | 31.2 | 16.2 | 5.0 | 22.7 | 107 | 22.4 | 12.0 | 3.3 | 2.5 | 3.9 |
 | [RunsOn](https://runs-on.com/) | runs-on/fleet=ubuntu-x64/env=bench | $0.0027 | per second, 1 min minimum | 213 | $0.0113* | 32.2 | 18.1 | 4.8 | 26.8 | 107 | 22.8 | 15.0 | 5.2 | 1.3 | 2.1 |
 | [Luxor](https://luxor.ai/) | luxor-ubuntu-medium-4c-8g | $0.008 | per second | 221 | $0.0296 | 33.3 | 19.6 | 5.7 | 23.1 | 117 | 22.2 | 6.0 | 3.0 | 1.9 | 2.6 |
 | [Depot](https://depot.dev/) | depot-ubuntu-24.04-4 | $0.012 | per second | 227 | $0.0456* | 38.0 | 24.2 | 5.7 | 26.4 | 126 | 6.0 | 2.0 | 3.4 | 3.5 | 2.5 |
 | [Namespace](https://namespace.so/) | nscloud-ubuntu-24.04-amd64-4x8 | $0.004 | per minute, rounded up after 15 s, 1 min minimum | 227 | $0.0200 | 30.6 | 16.9 | 4.8 | 22.8 | 130 | 20.4 | 6.0 | 3.5 | 4.6 | 4.1 |
-| [Coreload (8 GB)](https://coreload.com/) | coreload-fast-2core-4thread-8gb | $0.0038 | per second | 234 | $0.0149 | 36.3 | 21.7 | 6.1 | 29.3 | 114 | 28.0 | 12.0 | 2.5 | 1.7 | 3.4 |
+| [Coreload (8 GB)](https://coreload.com/) | coreload-fast-2core-4thread-8gb | $0.002 | per second | 235 | $0.0079 | 36.0 | 20.2 | 6.1 | 29.4 | 115 | 27.9 | 9.0 | 2.5 | 1.6 | 3.3 |
 | [Jog (Max)](https://usejog.com/) | jog-max-4vcpu | $0.0048 | per second | 248 | $0.0199 | 36.6 | 21.6 | 5.7 | 24.0 | 145 | 12.5 | 52.0 | 3.4 | 2.7 | 15.7 |
 | [Tuist](https://tuist.dev/) | tuist-linux-large | $0.0048 | per second | 250 | $0.0202 | 33.4 | 17.9 | 4.8 | 23.2 | 134 | 33.6 | 12.0 | 2.5 | 1.4 | 2.2 |
 | [Blacksmith](https://www.blacksmith.sh/) | blacksmith-4vcpu-ubuntu-2404 | $0.008 | per minute, rounded up | 250 | $0.0480 | 35.2 | 19.2 | 5.3 | 27.9 | 133 | 23.4 | 8.0 | 20.5 | 2.7 | 2.5 |
@@ -105,7 +105,7 @@ Compare runners on the same `platform` only. Rank by `ci_job` for speed and `ci_
 
 ### Which GitHub Actions runner is the fastest?
 
-On Linux x64, Coreload (16 GB) had the fastest CI total, 198 s, ahead of Avrea (16 GB) (205 s) and Avrea (8 GB) (206 s). On Linux arm64, Groundbox had the fastest CI total, 190 s, ahead of Avrea (197 s) and RunsOn (258 s). On macOS, Groundbox had the fastest CI total, 28 s, ahead of Tuist (32 s) and Avrea (34 s). The CI total is a CI job (a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back) plus a cold and a cached Plausible Docker build; Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Times are the median of three runs.
+On Linux x64, Coreload (16 GB) had the fastest CI total, 200 s, ahead of Avrea (16 GB) (205 s) and Avrea (8 GB) (206 s). On Linux arm64, Groundbox had the fastest CI total, 190 s, ahead of Avrea (197 s) and RunsOn (258 s). On macOS, Groundbox had the fastest CI total, 28 s, ahead of Tuist (32 s) and Avrea (34 s). The CI total is a CI job (a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back) plus a cold and a cached Plausible Docker build; Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Times are the median of three runs.
 
 ### Which GitHub Actions runner is the cheapest?
 
@@ -137,7 +137,7 @@ Groundbox was both the fastest Mac, running the CI total in 28 s, and the cheape
 
 ### Which GitHub Actions runner builds Docker images fastest?
 
-The Docker test builds Plausible Analytics' production image, an Elixir release with npm-built assets, from scratch with buildx, then rebuilds it after a source change on a fresh runner, using each provider's own Docker layer cache where it has one. On Linux x64, Coreload (16 GB) built it fastest, in 103 s, ahead of RunsOn (107 s) and Avrea (8 GB) (107 s), and Depot rebuilt it fastest from cache, in 6 s. On Linux arm64, Avrea built it fastest, in 110 s, ahead of WarpBuild (133 s) and RunsOn (135 s), and Depot rebuilt it fastest from cache, in 7 s.
+The Docker test builds Plausible Analytics' production image, an Elixir release with npm-built assets, from scratch with buildx, then rebuilds it after a source change on a fresh runner, using each provider's own Docker layer cache where it has one. On Linux x64, Coreload (16 GB) built it fastest, in 104 s, ahead of RunsOn (107 s) and Avrea (8 GB) (107 s), and Depot rebuilt it fastest from cache, in 6 s. On Linux arm64, Avrea built it fastest, in 110 s, ahead of WarpBuild (133 s) and RunsOn (135 s), and Depot rebuilt it fastest from cache, in 7 s.
 
 ### Which GitHub Actions runner starts jobs fastest?
 
@@ -145,7 +145,7 @@ On Linux x64, CircleCI (1 s), Depot (2 s) and GitHub (3 s) started jobs soonest.
 
 ### How often are the results updated?
 
-The benchmark runs daily on GitHub Actions and the code is open source. These results were updated on 17 December 2026, covering 36 providers.
+The benchmark runs daily on GitHub Actions and the code is open source. These results were updated on 18 December 2026, covering 36 providers.
 
 ## Links
 
