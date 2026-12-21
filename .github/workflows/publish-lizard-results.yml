@@ -1,0 +1,50 @@
+name: Publish Lizard benchmark results
+
+on:
+  push:
+    branches: [main]
+    paths: [reports/lizard/48552196384/results.json]
+
+# The regular benchmark also writes to gh-pages.
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Import the verified samples and rebuild the leaderboard
+        env:
+          REPORT: reports/lizard/48552196384/results.json
+        run: |
+          version=$(cat bench/VERSION)
+          jq -e --argjson version "$version" '
+            length == 3 and all(.[]; .benchmark_version == $version and .spec.label == "lizard-medium-ubuntu-2404")
+          ' "$REPORT" > /dev/null
+          if [[ -f "pages/results/v$version/lizard-medium-ubuntu-2404.json" ]]; then
+            echo "Lizard already has results for v$version."
+            exit 0
+          fi
+          scripts/publish.sh "$REPORT" pages
+          jq -e 'any(.runners[]; .label == "lizard-medium-ubuntu-2404" and .sample_count == 3)' pages/data.json > /dev/null
+          git -C pages add -A
+          git -C pages -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Publish Lizard Medium benchmark results"
+          git -C pages push origin HEAD:gh-pages
+      - name: Request a build of the configured GitHub Pages site
+        if: github.event.repository.has_pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
