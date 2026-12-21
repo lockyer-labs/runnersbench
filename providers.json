@@ -775,6 +775,17 @@
       "enabled": true,
       "notes": "coreload.com. Ubuntu 24.04, 2 AMD Zen 5 cores with SMT (4 vCPU), 8 GB, 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
       "pricing_source": "https://coreload.com/pricing/"
+    },
+    {
+      "provider": "bead",
+      "name": "bead",
+      "label": "bead",
+      "arch": "x64",
+      "price_per_minute": 0.006,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "notes": "bead.run. Debian 13, 4 vCPU, 8 GiB RAM, 40 GiB usable disk, and a fresh microVM per job, deleted when the job ends. The default Buildx gha path restores Docker layers from the Actions cache served by bead's own storage. $0.006/min, billed per second.",
+      "pricing_source": "https://bead.run/pricing.json"
     }
   ]
 }
