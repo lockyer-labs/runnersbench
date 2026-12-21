@@ -72,6 +72,19 @@
       "pricing_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing"
     },
     {
+      "provider": "ci-router",
+      "name": "CI Router FAST",
+      "label": "ci-router-fast-x64-4cpu",
+      "runs_on": ["ci-router", "x64", "fast", "4cpu"],
+      "arch": "x64",
+      "price_per_minute": null,
+      "billing": {"increment_seconds": 1, "minimum_seconds": 60},
+      "docker": false,
+      "enabled": true,
+      "notes": "CI Router sends each job to one of several providers and bills that provider's list rate. For 4 vCPU x64 that currently ranges from $0.00021 to $0.012 a minute.",
+      "pricing_source": "https://ci-router.com/pricing"
+    },
+    {
       "provider": "luxor",
       "name": "Luxor",
       "label": "luxor-ubuntu-medium-4c-8g",
