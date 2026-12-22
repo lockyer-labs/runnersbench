@@ -6,7 +6,8 @@ Plausible is fetched at a pinned release, untimed, and the builds keep their res
 (--output type=cacheonly), so no image export or load is timed.
 
 With DOCKER_CACHE=gha the layers go through the GitHub Actions cache (type=gha), which needs
-crazy-max/ghaction-github-runtime to expose the cache token. Otherwise the provider's own builder keeps
+crazy-max/ghaction-github-runtime to expose the cache token. Heaven imports and exports a registry
+cache through each VM's local gateway. Otherwise the provider's own builder keeps
 the layers between jobs (a persistent disk or a remote builder), so the builds pass no cache flags.
 
   docker.py cold <scope>                       build with nothing cached; writes docker-cold.json
@@ -96,6 +97,16 @@ def write(name, result):
     print(json.dumps(result, indent=2))
 
 
+def cache_ref(scope, export=False):
+    if os.environ.get("DOCKER_CACHE") == "heaven":
+        ref = f"type=registry,ref={os.environ['HEAVEN_CACHE_REGISTRY']}/heaven-cache/plausible:{scope}"
+        return ref + ",mode=max,oci-mediatypes=true,image-manifest=true" if export else ref
+    if GHA:
+        options = ",mode=max,ignore-error=true" if export else ""
+        return f"type=gha,scope={scope}{options}{GHA_URL}"
+    return None
+
+
 def cold(scope):
     result = {"image": IMAGE, "cache": os.environ.get("DOCKER_CACHE", "gha")}
     if GHA:
@@ -104,11 +115,11 @@ def cold(scope):
         path = fetch(result)
         # --no-cache because some providers' builders keep layers from earlier runs.
         result["build_seconds"], _ = build(path, "--no-cache")
-        if GHA:
-            # Saving to the Actions cache isn't part of the timed build: rerun from the local cache to export it.
-            # Concurrent jobs upload the same base image layers; some cache servers reject all but the first.
+        if ref := cache_ref(scope, export=True):
+            # Saving to the remote cache isn't part of the timed build: rerun from the local cache to export it.
+            # GitHub cache servers can reject concurrent exports of the same base layers.
             try:
-                _, log = build(path, "--cache-to", f"type=gha,scope={scope},mode=max,ignore-error=true{GHA_URL}")
+                _, log = build(path, "--cache-to", ref)
             except RuntimeError as e:
                 result["cache_export_error"] = str(e)
             else:
@@ -135,7 +146,8 @@ def cached(scope, cold_path):
         with open(os.path.join(path, "lib", "plausible_web", "router.ex"), "a") as f:
             f.write(f"# edited by bench/docker.py: {uuid.uuid4()}\n")
         result["unique_edit"] = True
-        seconds, log = build(path, *(["--cache-from", f"type=gha,scope={scope}{GHA_URL}"] if GHA else []))
+        ref = cache_ref(scope)
+        seconds, log = build(path, *(["--cache-from", ref] if ref else []))
         step = re.search(rf"^(#\d+) \[[^\]]*\] {re.escape(DEPS_STEP)}", log, re.M)
         if step and f"\n{step.group(1)} CACHED" in log:
             result["cached_seconds"] = seconds

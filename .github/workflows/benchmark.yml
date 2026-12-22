@@ -250,9 +250,15 @@ jobs:
       - uses: jdx/mise-action@v5
       # Each provider's own way of keeping Docker layers between jobs (docker_cache in providers.json);
       # the rest use the GitHub Actions cache, which most providers serve from their own storage.
+      - name: Locate the Heaven cache on this runner
+        if: ${{ matrix.docker_cache == 'heaven' }}
+        run: bash bench/heaven-buildx.sh
       - name: Set up Docker Buildx
-        if: ${{ !matrix.docker_cache }}
+        if: ${{ !matrix.docker_cache || matrix.docker_cache == 'heaven' }}
         uses: docker/setup-buildx-action@v4
+        with:
+          driver-opts: ${{ matrix.provider == 'heaven' && 'network=host' || '' }}
+          buildkitd-config: ${{ matrix.docker_cache == 'heaven' && format('{0}/heaven.toml', runner.temp) || '' }}
       - name: Expose the Actions cache to Docker
         if: ${{ !matrix.docker_cache }}
         uses: crazy-max/ghaction-github-runtime@v4
@@ -307,9 +313,15 @@ jobs:
       - uses: jdx/mise-action@v5
       # Each provider's own way of keeping Docker layers between jobs (docker_cache in providers.json);
       # the rest use the GitHub Actions cache, which most providers serve from their own storage.
+      - name: Locate the Heaven cache on this runner
+        if: ${{ matrix.docker_cache == 'heaven' }}
+        run: bash bench/heaven-buildx.sh
       - name: Set up Docker Buildx
-        if: ${{ !matrix.docker_cache }}
+        if: ${{ !matrix.docker_cache || matrix.docker_cache == 'heaven' }}
         uses: docker/setup-buildx-action@v4
+        with:
+          driver-opts: ${{ matrix.provider == 'heaven' && 'network=host' || '' }}
+          buildkitd-config: ${{ matrix.docker_cache == 'heaven' && format('{0}/heaven.toml', runner.temp) || '' }}
       - name: Expose the Actions cache to Docker
         if: ${{ !matrix.docker_cache }}
         uses: crazy-max/ghaction-github-runtime@v4
