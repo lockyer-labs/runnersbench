@@ -295,8 +295,14 @@
       },
       "docker": {
         "image": "plausible/analytics@8ace1f34f6ebc1d6257ffdc6f9e5a16b6728045c",
-        "error": "the cold build job didn't finish",
-        "unique_edit": true
+        "cache": "gha",
+        "cache_hosts": [
+          "169.254.68.71"
+        ],
+        "fetch_seconds": 0.3384390169999989,
+        "build_seconds": 119.53015636699999,
+        "unique_edit": true,
+        "cached_seconds": 26.345436494999998
       }
     },
     "only": null,
@@ -615,7 +621,7 @@
         "fetch_seconds": 0.2826962480000006,
         "build_seconds": 119.18069650800001,
         "unique_edit": true,
-        "cached_seconds": 26.394195711
+        "error": "the cached build didn't reuse the Elixir dependencies layer"
       }
     },
     "only": null,
@@ -934,7 +940,7 @@
         "fetch_seconds": 0.26040446200000034,
         "build_seconds": 119.75617068099999,
         "unique_edit": true,
-        "cached_seconds": 26.390500605000003
+        "error": "the cached build didn't reuse the Elixir dependencies layer"
       }
     },
     "only": null,
