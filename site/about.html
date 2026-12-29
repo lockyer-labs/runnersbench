@@ -38,7 +38,7 @@
     <section>
       <h2>What this is</h2>
       <p>runnersbench measures how fast hosted CI runners are and what a CI run costs on each of them. Every runner, from GitHub's own to dozens of third-party providers, runs the same benchmark script at the same moment, three times over, every day. The site publishes the median and the spread of those runs, along with each runner's hardware as it reports itself, its list price and how the provider rounds a job's duration when billing.</p>
-      <p>The headline numbers come from real workloads rather than synthetic tests: a Redis build, PostHog's lint and type check, Zod's test suite and a cold and a cached Docker build of Plausible Analytics. Synthetic CPU, memory, disk and network tests are published too, but they aren't used for rankings, because a machine can be tuned for them. Linux runners are compared at 4 vCPUs on Ubuntu 24.04; Macs at each provider's smallest Apple Silicon size on macOS 26.</p>
+      <p>The headline numbers come from real workloads rather than synthetic tests: a Redis build, PostHog's lint and type check, Zod's test suite and a cold and a cached Docker build of Plausible Analytics. Synthetic CPU, memory, disk and network tests are published too, but they aren't used for rankings, because a machine can be tuned for them. Linux runners are compared at 4 vCPUs. The baseline is Ubuntu 24.04. The bead runner uses Debian 13. Macs are compared at each provider's smallest Apple Silicon size on macOS 26.</p>
     </section>
     <section>
       <h2>Who runs it</h2>
