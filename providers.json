@@ -34,6 +34,7 @@
     "celesto": "https://celesto.ai/",
     "checklane": "https://checklane.sh/",
     "circleci": "https://circleci.com/",
+    "cirun": "https://cirun.io/",
     "coreload": "https://coreload.com/",
     "depot": "https://depot.dev/",
     "fasterci": "https://fasterci.com/",
@@ -786,6 +787,28 @@
       "enabled": true,
       "notes": "coreload.com. Ubuntu 24.04, 4 vCPU on 1 dedicated AMD Zen 5 core, which can burst onto idle cores in the host, 8 GB (7 GiB usable), 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
       "pricing_source": "https://coreload.com/pricing/"
+    },
+    {
+      "provider": "cirun",
+      "name": "cirun",
+      "label": "cirun-x64-ram",
+      "arch": "x64",
+      "price_per_minute": 0.003336,
+      "billing": {"increment_seconds": 1, "minimum_seconds": 60},
+      "enabled": true,
+      "docker_cache": "cirun",
+      "pricing_source": "https://docs.cirun.io/reference/runner-cost"
+    },
+    {
+      "provider": "cirun",
+      "name": "cirun",
+      "label": "cirun-arm64-ram",
+      "arch": "arm64",
+      "price_per_minute": 0.001744,
+      "billing": {"increment_seconds": 1, "minimum_seconds": 60},
+      "enabled": true,
+      "docker_cache": "cirun",
+      "pricing_source": "https://docs.cirun.io/reference/runner-cost"
     }
   ]
 }
