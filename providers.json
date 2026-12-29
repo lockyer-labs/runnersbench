@@ -53,6 +53,7 @@
     "runjob": "https://runjob.eu/",
     "runloft": "https://runloft.dev/",
     "runson": "https://runs-on.com/",
+    "runtime": "https://withruntime.com/",
     "starsling": "https://starsling.dev/",
     "tuist": "https://tuist.dev/",
     "ubicloud": "https://www.ubicloud.com/",
@@ -786,6 +787,18 @@
       "enabled": true,
       "notes": "coreload.com. Ubuntu 24.04, 4 vCPU on 1 dedicated AMD Zen 5 core, which can burst onto idle cores in the host, 8 GB (7 GiB usable), 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
       "pricing_source": "https://coreload.com/pricing/"
+    },
+    {
+      "provider": "runtime",
+      "name": "Runtime Cloud",
+      "label": "runtime",
+      "arch": "x64",
+      "price_per_minute": 0.004,
+      "billing": {"increment_seconds": 1},
+      "pricing_caveat": "Needs a plan from $25 a month, which comes back as usage.",
+      "enabled": true,
+      "notes": "withruntime.com. Ubuntu 24.04, 4 vCPU, each a whole AMD Zen 5 core with both its threads, so the runner reports 8 logical CPUs. 16 GB, 64 GB disk, a fresh VM per job. Billed per second at $0.001 per vCPU-minute, memory and disk included, no per-job minimum. Needs a plan from $25 a month; the plan amount comes back as usage.",
+      "pricing_source": "https://withruntime.com/docs/ci-runners#what-a-minute-costs"
     }
   ]
 }
