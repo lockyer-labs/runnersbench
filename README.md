@@ -58,8 +58,8 @@ spread.
 | ![](https://img.shields.io/badge/-%20-00a3a3?style=flat-square) | [WarpBuild](https://www.warpbuild.com/) | ✓ | ✓ | ✓ | [SOC 2 Type II](https://trust.warpbuild.com/) |
 <!-- providers:end -->
 
-Linux runners are 4 vCPU on Ubuntu 24.04. Macs don't share a common size, so
-each provider runs its smallest Apple Silicon machine on macOS 26.
+Linux runners have 4 vCPUs. The baseline is Ubuntu 24.04. The bead runner uses Debian 13.
+Macs don't share a common size, so each provider runs its smallest Apple Silicon machine on macOS 26.
 
 ## What's measured
 

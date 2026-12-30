@@ -71,7 +71,7 @@ def questions(data):
         ("Which GitHub Actions runner is the cheapest?",
          " ".join(cheapest) + " Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest."),
         ("Which runner providers are compared?", " ".join(covered)
-         + " Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26."),
+         + " Linux runners are each provider's 4 vCPU size. The baseline is Ubuntu 24.04. The bead runner uses Debian 13. Macs are each provider's smallest Apple Silicon size on macOS 26."),
         ("How are the runners benchmarked?",
          "Every runner runs the same script at the same moment, three times: sysbench CPU and memory tests after a warm-up, "
          "fio sequential, 4k random and fsync disk tests, a 10-second sustained download test, package installs, a 1 GB actions/cache save and restore, a cold and a cached build of Plausible's Docker image, a Redis build, PostHog's lint and type check, and Zod's tests. "
@@ -227,7 +227,7 @@ def llms_txt(data, names, qa):
            "- How a provider bills (per second or per minute, minimums, plan fees) and what a CI run costs there.",
            "- Which providers state SOC 2 or ISO 27001 compliance, or start jobs quickly (queue time), or have fast caches.",
            "- Whether a provider's speed has changed over time.", "",
-           "It covers 4 vCPU Linux x64 and arm64 runners on Ubuntu 24.04 and each provider's smallest Apple Silicon Mac, "
+           "It covers 4 vCPU Linux x64 and arm64 runners (Ubuntu 24.04 baseline, Debian 13 for bead) and each provider's smallest Apple Silicon Mac, "
            "measured daily. It doesn't cover self-hosted runners, Windows, GPUs, larger machine sizes, or CI systems other "
            "than GitHub Actions, Buildkite and CircleCI. Prices are list prices; link the provider's pricing page for a quote.", "",
            "## How to use the data", "",
