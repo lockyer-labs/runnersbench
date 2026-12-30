@@ -1,0 +1,83 @@
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    RB_SHA: "ba7854d2b9ac883dca495e1d1c7d81b59e53e01b"
+    RB_ARCH: "arm64"
+    RB_MACHINE: "aarch64"
+    RB_LABEL: "aws-codebuild-arm1-medium"
+    RB_RATE: "0.007"
+
+phases:
+  build:
+    commands:
+      - |
+        set -euo pipefail
+        : "${CODEBUILD_SRC_DIR:?}" "${CODEBUILD_BUILD_ID:?}" "${CODEBUILD_BUILD_NUMBER:?}"
+        [[ "$(uname -m)" == "$RB_MACHINE" ]]
+        [[ "$CODEBUILD_BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]]
+        work=$(mktemp -d "$CODEBUILD_SRC_DIR/runnersbench.XXXXXXXX")
+        trap 'rm -rf -- "$work"' EXIT
+
+        # Match the 3.12 series in mise.toml using the image's Python or Ubuntu
+        # packages, as in the upstream Buildkite Python bootstrap.
+        missing=()
+        for tool in git curl tar gzip lscpu; do
+          if ! command -v "$tool" >/dev/null; then
+            case "$tool" in
+              lscpu) missing+=(util-linux) ;;
+              *) missing+=("$tool") ;;
+            esac
+          fi
+        done
+        if [[ ! -s /etc/ssl/certs/ca-certificates.crt ]]; then
+          missing+=(ca-certificates)
+        fi
+        python=python3.12
+        if ! "$python" -c 'import sys; assert sys.version_info[:2] == (3, 12)' 2>/dev/null; then
+          missing+=(python3.12)
+          python=/usr/bin/python3.12
+        fi
+        if (( ${#missing[@]} )); then
+          as_root=()
+          if (( EUID != 0 )); then as_root=(sudo -n); fi
+          # Leave sysbench, fio and build-essential to the timed v6 apt test.
+          timeout -k 5s 30s "${as_root[@]}" apt-get update -qq
+          timeout -k 5s 40s "${as_root[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${missing[@]}"
+        fi
+
+        cd "$work"
+        git init -q
+        GIT_TERMINAL_PROMPT=0 timeout -k 5s 30s git fetch --quiet --depth=1 --no-tags \
+          https://github.com/lockyer-labs/runnersbench.git "$RB_SHA"
+        git checkout --quiet --detach FETCH_HEAD
+        [[ "$(git rev-parse HEAD)" == "$RB_SHA" && "$(cat bench/VERSION)" == 6 ]]
+
+        # The per-project build number uniquely identifies each sample to the v6 analyzer.
+        unset GITHUB_ACTIONS GITHUB_REPOSITORY GITHUB_RUN_ID GITHUB_RUN_ATTEMPT GITHUB_SHA BENCH_ONLY
+        export RUNNER_ENVIRONMENT=codebuild
+        export RUNNER_SPEC
+        RUNNER_SPEC=$(printf '{"provider":"aws","name":"AWS CodeBuild","arch":"%s","label":"%s","slug":"%s","rep":%s,"price_per_minute":%s,"billing":{"increment_seconds":60},"pricing_source":"https://aws.amazon.com/codebuild/pricing/","enabled":true,"external":true}' \
+          "$RB_ARCH" "$RB_LABEL" "$RB_LABEL" "$CODEBUILD_BUILD_NUMBER" "$RB_RATE")
+
+        timeout -k 10s 11m "$python" bench/run.py --output result.json --workdir "$PWD/.bench-work"
+        "$python" -c '
+        import json
+        import os
+        from pathlib import Path
+
+        path = Path("result.json")
+        result = json.loads(path.read_text())
+        assert result["benchmark_version"] == 6
+        assert result["spec"]["label"] == os.environ["RB_LABEL"]
+        result["codebuild"] = {
+            "build_id": os.environ["CODEBUILD_BUILD_ID"],
+            "build_number": int(os.environ["CODEBUILD_BUILD_NUMBER"]),
+            "benchmark_sha": os.environ["RB_SHA"],
+        }
+        path.write_text(json.dumps(result, indent=2) + "\n")
+        '
+        printf '%s\n' RB_RESULT_BEGIN
+        base64 -w 0 result.json
+        printf '\n%s\n' RB_RESULT_END
