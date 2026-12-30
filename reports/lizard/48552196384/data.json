@@ -1,0 +1,283 @@
+{
+ "generated_at": "2026-12-10T13:15:43.342953+00:00",
+ "sample_count": 3,
+ "benchmark_versions": [
+  6
+ ],
+ "runs": [
+  {
+   "run_id": "48552196384",
+   "url": "https://github.com/Rhiz3K-dev/runnersbench/actions/runs/48552196384"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "ci_job",
+   "label": "CI job (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "ci_cost",
+   "label": "$ per CI job",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "zod_test",
+   "label": "Zod tests (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "posthog_typecheck",
+   "label": "PostHog type check (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "posthog_lint",
+   "label": "PostHog lint (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "redis_build",
+   "label": "Redis build (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "docker_build",
+   "label": "Plausible Docker build (s)",
+   "higher_is_better": false,
+   "group": "Real-world workloads"
+  },
+  {
+   "key": "queue",
+   "label": "Queue (s)",
+   "higher_is_better": false,
+   "group": "CI platform"
+  },
+  {
+   "key": "apt_install",
+   "label": "Package install (s)",
+   "higher_is_better": false,
+   "group": "CI platform"
+  },
+  {
+   "key": "cache_restore",
+   "label": "Cache restore 1 GB (s)",
+   "higher_is_better": false,
+   "group": "CI platform"
+  },
+  {
+   "key": "cache_save",
+   "label": "Cache save 1 GB (s)",
+   "higher_is_better": false,
+   "group": "CI platform"
+  },
+  {
+   "key": "docker_cached",
+   "label": "Plausible Docker build, cached (s)",
+   "higher_is_better": false,
+   "group": "CI platform"
+  },
+  {
+   "key": "cpu_single",
+   "label": "CPU 1 thread (events/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "cpu_multi",
+   "label": "CPU all threads (events/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "memory",
+   "label": "Memory bandwidth (MiB/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "seq_read",
+   "label": "Seq read (MB/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "seq_write",
+   "label": "Seq write (MB/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "rand_read",
+   "label": "4k rand read (IOPS)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "rand_write",
+   "label": "4k rand write (IOPS)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "fsync",
+   "label": "fsync writes (/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  },
+  {
+   "key": "download",
+   "label": "Download (MB/s)",
+   "higher_is_better": true,
+   "group": "Hardware tests"
+  }
+ ],
+ "runners": [
+  {
+   "provider": "lizard",
+   "provider_name": "Lizard",
+   "label": "lizard-medium-ubuntu-2404",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.00054,
+   "billing": "per second",
+   "pricing_caveat": "Pro costs $19 a month and includes $19 of usage.",
+   "cpu_models": [
+    "Intel(R) Xeon(R) Processor @ 2.20GHz",
+    "Intel(R) Xeon(R) Processor @ 2.40GHz"
+   ],
+   "vcpus": 4,
+   "memory_gib": 7.8,
+   "disk_gb": 17,
+   "virtualization": "kvm",
+   "location": "Warrenton, US",
+   "coordinates": [
+    38.7135,
+    -77.7953
+   ],
+   "network": "AS16276 OVH SAS",
+   "medians": {
+    "ci_job": 226.97262474599998,
+    "ci_cost": 0.002043,
+    "zod_test": 87.60304725900005,
+    "posthog_typecheck": 55.91493422499997,
+    "posthog_lint": 15.013579295999932,
+    "redis_build": 63.99990238600003,
+    "docker_build": 329.20075352799995,
+    "queue": 51.0,
+    "apt_install": 16.297149698,
+    "cache_restore": 8.178555011749268,
+    "cache_save": 11.790948152542114,
+    "docker_cached": 72.050326205,
+    "cpu_single": 1027.49,
+    "cpu_multi": 4070.15,
+    "memory": 30439.59,
+    "seq_read": 2117.911036,
+    "seq_write": 613.754556,
+    "rand_read": 205699.486701,
+    "rand_write": 51325.511633,
+    "fsync": 4096.690331,
+    "download": 590.1432463258934
+   },
+   "ranges": {
+    "ci_job": [
+     207.42103475400006,
+     231.96763793199992
+    ],
+    "ci_cost": [
+     0.001872,
+     0.002088
+    ],
+    "zod_test": [
+     80.71529718,
+     95.44590865600003
+    ],
+    "posthog_typecheck": [
+     48.68678188199999,
+     62.06557115100003
+    ],
+    "posthog_lint": [
+     14.019053306000046,
+     15.545317220999948
+    ],
+    "redis_build": [
+     62.29042703999997,
+     65.06147782999997
+    ],
+    "docker_build": [
+     322.167236146,
+     340.587176324
+    ],
+    "queue": [
+     51.0,
+     51.0
+    ],
+    "apt_install": [
+     15.516180139,
+     16.984822551999997
+    ],
+    "cache_restore": [
+     6.993906497955322,
+     8.242790699005127
+    ],
+    "cache_save": [
+     11.591530323028564,
+     12.69589614868164
+    ],
+    "docker_cached": [
+     68.692758063,
+     92.26210587
+    ],
+    "cpu_single": [
+     972.31,
+     1048.95
+    ],
+    "cpu_multi": [
+     3793.15,
+     4172.23
+    ],
+    "memory": [
+     25946.97,
+     32281.37
+    ],
+    "seq_read": [
+     1402.108689,
+     2266.788978
+    ],
+    "seq_write": [
+     356.786888,
+     698.165438
+    ],
+    "rand_read": [
+     195331.111259,
+     220600.426638
+    ],
+    "rand_write": [
+     50385.076216,
+     60811.879208
+    ],
+    "fsync": [
+     3863.413659,
+     4139.686031
+    ],
+    "download": [
+     354.08559837057294,
+     596.3266629395629
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-10T13:05:49.913477+00:00",
+   "run_url": "https://github.com/Rhiz3K-dev/runnersbench/actions/runs/48552196384"
+  }
+ ],
+ "colors": {
+  "lizard": "#64748b"
+ },
+ "errors": []
+}
