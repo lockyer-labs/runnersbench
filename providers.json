@@ -49,6 +49,7 @@
     "luxor": "https://luxor.ai/",
     "monkci": "https://monkci.com/",
     "namespace": "https://namespace.so/",
+    "quietrobot": "https://www.quietrobot.ai/github-runners",
     "runcloud": "https://run.cloud/",
     "runjob": "https://runjob.eu/",
     "runloft": "https://runloft.dev/",
@@ -786,6 +787,17 @@
       "enabled": true,
       "notes": "coreload.com. Ubuntu 24.04, 4 vCPU on 1 dedicated AMD Zen 5 core, which can burst onto idle cores in the host, 8 GB (7 GiB usable), 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
       "pricing_source": "https://coreload.com/pricing/"
+    },
+    {
+      "provider": "quietrobot",
+      "name": "Quiet Robot",
+      "label": "quietrobot-ultra",
+      "arch": "x64",
+      "price_per_minute": 0.01,
+      "billing": {"increment_seconds": 1},
+      "enabled": true,
+      "notes": "quietrobot.ai Ultra runner. Ubuntu 26.04, 4 vCPU, 16 GB, a machine to itself for each job, in US East (Virginia). Billed per second, including the machine's start-up.",
+      "pricing_source": "https://www.quietrobot.ai/pricing"
     }
   ]
 }
