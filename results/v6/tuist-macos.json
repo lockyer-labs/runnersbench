@@ -20,12 +20,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "53148158806",
+      "run_id": "53298343166",
       "run_attempt": "1",
       "sha": "2ef9f80af59ecd83c018da66e0503783ef67941a"
     },
-    "started_at": "2027-01-01T13:57:33.288939+00:00",
-    "finished_at": "2027-01-01T14:00:07.581485+00:00",
+    "started_at": "2027-01-02T12:38:20.774176+00:00",
+    "finished_at": "2027-01-02T12:41:10.224090+00:00",
     "system": {
       "cpu": {
         "model": "Apple M5 Pro (Virtual)",
@@ -49,7 +49,7 @@
       "disk": {
         "workdir": "/Users/runner/work/_temp",
         "total_bytes": 284107001856,
-        "free_bytes": 111229861888,
+        "free_bytes": 111066365952,
         "mount": null,
         "devices": null
       },
@@ -76,7 +76,7 @@
         "org": "AS218377 Tuist GmbH"
       },
       "runner": {
-        "name": "tuist-macos-27.2.1-xcode-27.2-8vcpu-24gb-f93aac117d39",
+        "name": "tuist-macos-27.2.1-xcode-27.2-8vcpu-24gb-d1572ebe58a3",
         "environment": "self-hosted"
       },
       "tools": {
@@ -84,13 +84,13 @@
         "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.9610256669999444
+      "wall_seconds": 0.9645837079999637
     },
     "benchmarks": {
       "apt_install": {
         "manager": "brew",
-        "seconds": 2.4909140839999964,
-        "wall_seconds": 2.4909169580000707
+        "seconds": 2.7361601659999906,
+        "wall_seconds": 2.7361635419999857
       },
       "cpu_single": {
         "skipped": "sysbench's CPU test doesn't do real work on macOS"
@@ -101,43 +101,43 @@
       "memory": {
         "threads": 9,
         "buffer": "256M",
-        "mib_per_second": 198250.59,
-        "wall_seconds": 5.466321917000073
+        "mib_per_second": 233413.24,
+        "wall_seconds": 4.681113167000149
       },
       "disk": {
         "seq_write": {
-          "mb_per_second": 25864.548464,
-          "iops": 24665.355643,
-          "p99_latency_us": 1105.92,
+          "mb_per_second": 26281.57429,
+          "iops": 25063.062463,
+          "p99_latency_us": 1204.224,
           "direct": true
         },
         "seq_read": {
-          "mb_per_second": 29639.519925,
-          "iops": 28265.44897,
-          "p99_latency_us": 1236.992,
+          "mb_per_second": 23945.922103,
+          "iops": 22835.610959,
+          "p99_latency_us": 1646.592,
           "direct": true
         },
         "rand_read": {
-          "mb_per_second": 431.458348,
-          "iops": 105334.44437,
-          "p99_latency_us": 897.024,
+          "mb_per_second": 381.557103,
+          "iops": 93151.523232,
+          "p99_latency_us": 888.832,
           "direct": true
         },
         "rand_write": {
-          "mb_per_second": 231.380448,
-          "iops": 56487.634158,
-          "p99_latency_us": 1286.144,
+          "mb_per_second": 218.010903,
+          "iops": 53223.251783,
+          "p99_latency_us": 1253.376,
           "direct": true
         },
-        "wall_seconds": 73.07233050000002
+        "wall_seconds": 72.88387687499994
       },
       "fsync": {
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 694.6100375479641,
+        "mb_per_second": 683.4303978545521,
         "bytes": 1000000000,
-        "seconds": 1.4396567079999159,
+        "seconds": 1.4632067919999372,
         "streams": 4,
         "requests": 20,
         "errors": [],
@@ -145,58 +145,58 @@
           "HIT, HIT": 20
         },
         "warmup": {
-          "mb_per_second": 577.2837127193908,
+          "mb_per_second": 559.1450599567961,
           "bytes": 1000000000,
           "requests": 20,
           "cache_status": {
             "HIT, HIT": 20
           }
         },
-        "wall_seconds": 3.1720374999999876
+        "wall_seconds": 3.2518092079999406
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 9,
-        "seconds": 13.339821500000085,
+        "seconds": 13.920434124999929,
         "github_download": {
-          "mb_per_second": 12.486323,
+          "mb_per_second": 5.273184,
           "bytes": 4780701,
-          "seconds": 0.382875,
-          "connect_seconds": 0.044912,
-          "ttfb_seconds": 0.234168
+          "seconds": 0.906606,
+          "connect_seconds": 0.045091,
+          "ttfb_seconds": 0.429992
         },
         "cpu_accounting": {
-          "wall_seconds": 13.339827417000038
+          "wall_seconds": 13.92043820799995
         },
-        "wall_seconds": 13.951863167000056
+        "wall_seconds": 15.04242383299993
       },
       "posthog_lint": {
-        "seconds": 2.6968676239999922,
-        "ruff_check_seconds": 0.9208874579999247,
-        "ruff_format_seconds": 0.8232814579999967,
-        "oxlint_seconds": 0.9526987080000708,
-        "setup_seconds": 14.05289716599998,
+        "seconds": 2.731202499999881,
+        "ruff_check_seconds": 0.9284390000000258,
+        "ruff_format_seconds": 0.8510046249998595,
+        "oxlint_seconds": 0.9517588749999959,
+        "setup_seconds": 26.203640624999935,
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ruff": "0.15.22",
         "oxlint": "1.78.0",
-        "wall_seconds": 18.996483624999996
+        "wall_seconds": 31.251238166999883
       },
       "posthog_typecheck": {
         "skipped": "ty needs more memory than the smallest Macs have"
       },
       "zod_test": {
-        "seconds": 16.809045083,
+        "seconds": 16.965178709000156,
         "tests": 8323,
-        "setup_seconds": 17.26636991700002,
+        "setup_seconds": 19.476906624999856,
         "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
         "nub": "0.8.3",
         "node": "24.23.0",
-        "wall_seconds": 36.178484416999936
+        "wall_seconds": 38.63743774999989
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 9.555192708969116,
-        "restore_seconds": 39.48427200317383
+        "save_seconds": 7.583775043487549,
+        "restore_seconds": 28.597280025482178
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
@@ -204,11 +204,11 @@
     },
     "only": null,
     "cpu_accounting": {
-      "wall_seconds": 154.29038041700005
+      "wall_seconds": 169.44967233299985
     },
     "timing": {
-      "queue_seconds": 6.0,
-      "job_seconds": 233.0
+      "queue_seconds": 18.0,
+      "job_seconds": 230.0
     }
   },
   {
@@ -232,12 +232,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "53148158806",
+      "run_id": "53298343166",
       "run_attempt": "1",
       "sha": "2ef9f80af59ecd83c018da66e0503783ef67941a"
     },
-    "started_at": "2027-01-01T13:57:27.398002+00:00",
-    "finished_at": "2027-01-01T14:00:07.144999+00:00",
+    "started_at": "2027-01-02T12:38:10.467828+00:00",
+    "finished_at": "2027-01-02T12:40:49.504965+00:00",
     "system": {
       "cpu": {
         "model": "Apple M5 Pro (Virtual)",
@@ -261,7 +261,7 @@
       "disk": {
         "workdir": "/Users/runner/work/_temp",
         "total_bytes": 284107001856,
-        "free_bytes": 111370506240,
+        "free_bytes": 111059234816,
         "mount": null,
         "devices": null
       },
@@ -280,7 +280,7 @@
         "product_name": "VirtualMac2,1"
       },
       "network": {
-        "ip": "95.130.119.44",
+        "ip": "95.130.119.19",
         "city": "Berlin",
         "region": "State of Berlin",
         "country": "DE",
@@ -288,7 +288,7 @@
         "org": "AS218377 Tuist GmbH"
       },
       "runner": {
-        "name": "tuist-macos-27.2.1-xcode-27.2-8vcpu-24gb-f936fa29b386",
+        "name": "tuist-macos-27.2.1-xcode-27.2-8vcpu-24gb-722b1bb47d74",
         "environment": "self-hosted"
       },
       "tools": {
@@ -296,13 +296,13 @@
         "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.89526679100004
+      "wall_seconds": 0.8703765000000203
     },
     "benchmarks": {
       "apt_install": {
         "manager": "brew",
-        "seconds": 2.7203263330000027,
-        "wall_seconds": 2.720330375000003
+        "seconds": 2.5387416249999433,
+        "wall_seconds": 2.538744708000081
       },
       "cpu_single": {
         "skipped": "sysbench's CPU test doesn't do real work on macOS"
@@ -313,43 +313,43 @@
       "memory": {
         "threads": 9,
         "buffer": "256M",
-        "mib_per_second": 198312.17,
-        "wall_seconds": 5.419492999999989
+        "mib_per_second": 193700.16,
+        "wall_seconds": 5.538329166999915
       },
       "disk": {
         "seq_write": {
-          "mb_per_second": 30083.806909,
-          "iops": 28689.154056,
-          "p99_latency_us": 1073.152,
+          "mb_per_second": 31360.537837,
+          "iops": 29906.739551,
+          "p99_latency_us": 978.944,
           "direct": true
         },
         "seq_read": {
-          "mb_per_second": 27088.085182,
-          "iops": 25832.211186,
-          "p99_latency_us": 1400.832,
+          "mb_per_second": 29225.639617,
+          "iops": 27870.741951,
+          "p99_latency_us": 1269.76,
           "direct": true
         },
         "rand_read": {
-          "mb_per_second": 432.183019,
-          "iops": 105511.365909,
+          "mb_per_second": 431.447153,
+          "iops": 105331.711219,
           "p99_latency_us": 897.024,
           "direct": true
         },
         "rand_write": {
-          "mb_per_second": 237.895385,
-          "iops": 58077.794814,
-          "p99_latency_us": 1236.992,
+          "mb_per_second": 227.674361,
+          "iops": 55582.4945,
+          "p99_latency_us": 1269.76,
           "direct": true
         },
-        "wall_seconds": 73.189100042
+        "wall_seconds": 72.67830079200007
       },
       "fsync": {
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 697.2066819365352,
+        "mb_per_second": 793.4102518125861,
         "bytes": 1000000000,
-        "seconds": 1.4342949169999883,
+        "seconds": 1.260381999999936,
         "streams": 4,
         "requests": 20,
         "errors": [],
@@ -357,59 +357,59 @@
           "HIT, HIT": 20
         },
         "warmup": {
-          "mb_per_second": 227.05933665011952,
+          "mb_per_second": 181.298310264996,
           "bytes": 1000000000,
           "requests": 20,
           "cache_status": {
-            "HIT, HIT": 18,
-            "HIT, MISS": 2
+            "HIT, MISS": 5,
+            "HIT, HIT": 15
           }
         },
-        "wall_seconds": 5.838599999999985
+        "wall_seconds": 6.776454124999987
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 9,
-        "seconds": 13.227922707999994,
+        "seconds": 12.71705079100002,
         "github_download": {
-          "mb_per_second": 11.428198,
+          "mb_per_second": 8.035953,
           "bytes": 4780701,
-          "seconds": 0.418325,
-          "connect_seconds": 0.046052,
-          "ttfb_seconds": 0.244307
+          "seconds": 0.594914,
+          "connect_seconds": 0.040036,
+          "ttfb_seconds": 0.426601
         },
         "cpu_accounting": {
-          "wall_seconds": 13.227926041000046
+          "wall_seconds": 12.71705600000007
         },
-        "wall_seconds": 13.88419616699997
+        "wall_seconds": 13.530815000000075
       },
       "posthog_lint": {
-        "seconds": 2.5947055830000068,
-        "ruff_check_seconds": 0.8919232910000119,
-        "ruff_format_seconds": 0.7874889170000188,
-        "oxlint_seconds": 0.9152933749999761,
-        "setup_seconds": 13.884934999999984,
+        "seconds": 2.498943875000009,
+        "ruff_check_seconds": 0.8632764999999836,
+        "ruff_format_seconds": 0.7402983750000658,
+        "oxlint_seconds": 0.8953689999999597,
+        "setup_seconds": 15.23767516700002,
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ruff": "0.15.22",
         "oxlint": "1.78.0",
-        "wall_seconds": 18.703401874999997
+        "wall_seconds": 20.038625582999998
       },
       "posthog_typecheck": {
         "skipped": "ty needs more memory than the smallest Macs have"
       },
       "zod_test": {
-        "seconds": 16.285389833999943,
+        "seconds": 15.317046249999976,
         "tests": 8323,
-        "setup_seconds": 20.71858204199998,
+        "setup_seconds": 19.700747458000023,
         "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
         "nub": "0.8.3",
         "node": "24.23.0",
-        "wall_seconds": 39.09540662500001
+        "wall_seconds": 37.064477667000006
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 7.617434978485107,
-        "restore_seconds": 35.236600160598755
+        "save_seconds": 8.186022758483887,
+        "restore_seconds": 18.40081787109375
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
@@ -417,11 +417,11 @@
     },
     "only": null,
     "cpu_accounting": {
-      "wall_seconds": 159.74687704200005
+      "wall_seconds": 159.03701575000002
     },
     "timing": {
-      "queue_seconds": 7.0,
-      "job_seconds": 227.0
+      "queue_seconds": 18.0,
+      "job_seconds": 208.0
     }
   },
   {
@@ -445,12 +445,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "53148158806",
+      "run_id": "53298343166",
       "run_attempt": "1",
       "sha": "2ef9f80af59ecd83c018da66e0503783ef67941a"
     },
-    "started_at": "2027-01-01T13:57:39.719853+00:00",
-    "finished_at": "2027-01-01T14:00:23.650403+00:00",
+    "started_at": "2027-01-02T12:38:34.572122+00:00",
+    "finished_at": "2027-01-02T12:41:07.652947+00:00",
     "system": {
       "cpu": {
         "model": "Apple M5 Pro (Virtual)",
@@ -474,7 +474,7 @@
       "disk": {
         "workdir": "/Users/runner/work/_temp",
         "total_bytes": 284107001856,
-        "free_bytes": 111378919424,
+        "free_bytes": 111266426880,
         "mount": null,
         "devices": null
       },
@@ -493,7 +493,7 @@
         "product_name": "VirtualMac2,1"
       },
       "network": {
-        "ip": "95.130.119.33",
+        "ip": "95.130.119.43",
         "city": "Berlin",
         "region": "State of Berlin",
         "country": "DE",
@@ -501,7 +501,7 @@
         "org": "AS218377 Tuist GmbH"
       },
       "runner": {
-        "name": "tuist-macos-27.2.1-xcode-27.2-8vcpu-24gb-f9f37b6b42af",
+        "name": "tuist-macos-27.2.1-xcode-27.2-8vcpu-24gb-facef9308dd6",
         "environment": "self-hosted"
       },
       "tools": {
@@ -509,13 +509,13 @@
         "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.9071622089995799
+      "wall_seconds": 0.8750365409999858
     },
     "benchmarks": {
       "apt_install": {
         "manager": "brew",
-        "seconds": 2.6022553329999027,
-        "wall_seconds": 2.6022593749999032
+        "seconds": 2.4856463750000444,
+        "wall_seconds": 2.4856494580000117
       },
       "cpu_single": {
         "skipped": "sysbench's CPU test doesn't do real work on macOS"
@@ -526,43 +526,43 @@
       "memory": {
         "threads": 9,
         "buffer": "256M",
-        "mib_per_second": 193085.34,
-        "wall_seconds": 5.572236083000007
+        "mib_per_second": 202486.66,
+        "wall_seconds": 5.292414334
       },
       "disk": {
         "seq_write": {
-          "mb_per_second": 27708.171689,
-          "iops": 26423.571762,
-          "p99_latency_us": 1138.688,
+          "mb_per_second": 25570.544861,
+          "iops": 24384.911164,
+          "p99_latency_us": 1028.096,
           "direct": true
         },
         "seq_read": {
-          "mb_per_second": 23788.226785,
-          "iops": 22685.220985,
-          "p99_latency_us": 1712.128,
+          "mb_per_second": 30959.099801,
+          "iops": 29523.898407,
+          "p99_latency_us": 1155.072,
           "direct": true
         },
         "rand_read": {
-          "mb_per_second": 385.157793,
-          "iops": 94030.59796,
-          "p99_latency_us": 905.216,
+          "mb_per_second": 434.137227,
+          "iops": 105989.80068,
+          "p99_latency_us": 897.024,
           "direct": true
         },
         "rand_write": {
-          "mb_per_second": 214.434145,
-          "iops": 52350.55326,
-          "p99_latency_us": 1302.528,
+          "mb_per_second": 234.405825,
+          "iops": 57225.918272,
+          "p99_latency_us": 1236.992,
           "direct": true
         },
-        "wall_seconds": 72.77737691599987
+        "wall_seconds": 73.04953212500004
       },
       "fsync": {
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 632.7076481285501,
+        "mb_per_second": 835.5730758220886,
         "bytes": 1000000000,
-        "seconds": 1.5805087909998292,
+        "seconds": 1.1967834160000166,
         "streams": 4,
         "requests": 20,
         "errors": [],
@@ -570,58 +570,58 @@
           "HIT, HIT": 20
         },
         "warmup": {
-          "mb_per_second": 661.7283533972623,
+          "mb_per_second": 732.126035488217,
           "bytes": 1000000000,
           "requests": 20,
           "cache_status": {
             "HIT, HIT": 20
           }
         },
-        "wall_seconds": 3.0918945419998636
+        "wall_seconds": 2.562857957999995
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 9,
-        "seconds": 13.406199874999857,
+        "seconds": 12.866194207999968,
         "github_download": {
-          "mb_per_second": 7.992425,
+          "mb_per_second": 12.874188,
           "bytes": 4780701,
-          "seconds": 0.598154,
-          "connect_seconds": 0.04462,
-          "ttfb_seconds": 0.438948
+          "seconds": 0.37134,
+          "connect_seconds": 0.034985,
+          "ttfb_seconds": 0.214624
         },
         "cpu_accounting": {
-          "wall_seconds": 13.406202333999772
+          "wall_seconds": 12.866200624999976
         },
-        "wall_seconds": 14.224148583999977
+        "wall_seconds": 13.473174916999994
       },
       "posthog_lint": {
-        "seconds": 2.5810178750002706,
-        "ruff_check_seconds": 0.888286375000007,
-        "ruff_format_seconds": 0.7826890410001397,
-        "oxlint_seconds": 0.9100424590001239,
-        "setup_seconds": 22.08348962500031,
+        "seconds": 2.510016958000051,
+        "ruff_check_seconds": 0.8600490000000036,
+        "ruff_format_seconds": 0.7469739580000123,
+        "oxlint_seconds": 0.9029940000000352,
+        "setup_seconds": 13.959134542000015,
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ruff": "0.15.22",
         "oxlint": "1.78.0",
-        "wall_seconds": 26.89013008300026
+        "wall_seconds": 18.69719550000002
       },
       "posthog_typecheck": {
         "skipped": "ty needs more memory than the smallest Macs have"
       },
       "zod_test": {
-        "seconds": 16.162827333000223,
+        "seconds": 15.52886600000005,
         "tests": 8323,
-        "setup_seconds": 19.614522874999693,
+        "setup_seconds": 19.075788750000015,
         "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
         "nub": "0.8.3",
         "node": "24.23.0",
-        "wall_seconds": 37.86379887500016
+        "wall_seconds": 36.643789500000025
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 8.57508897781372,
-        "restore_seconds": 43.591070890426636
+        "save_seconds": 7.740977048873901,
+        "restore_seconds": 39.364718198776245
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
@@ -629,11 +629,11 @@
     },
     "only": null,
     "cpu_accounting": {
-      "wall_seconds": 163.9299027500001
+      "wall_seconds": 153.08070195800002
     },
     "timing": {
-      "queue_seconds": 6.0,
-      "job_seconds": 245.0
+      "queue_seconds": 19.0,
+      "job_seconds": 226.0
     }
   }
 ]
